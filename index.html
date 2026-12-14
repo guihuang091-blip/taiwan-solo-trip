@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>台湾纵贯 7日6晚 Solo Trip 行程地图（高雄 → 台南 → 台北）</title>
+<meta name="description" content="2026.12.19–12.25 高雄·台南·台北·九份十分 晴雨双轨平价顺路独旅行程地图（无内脏·无生食·老宅咖啡茶屋版）">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+/* ═══════════════════════════════════════════
+   Apple Frosted-Glass Design System
+   ═══════════════════════════════════════════ */
+:root {
+  --bg-primary:    #ffffff;
+  --bg-secondary:  #f5f5f7;
+  --bg-tertiary:   #fbfbfd;
+  --bg-grouped:    #f2f2f7;
+  --bg-elevated:   #ffffff;
+  --text-primary:   #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary:  #8e8e93;
+  --accent:        #0071e3;
+  --accent-hover:  #0077ed;
+  --tint-red:    #ff3b30;
+  --tint-orange: #ff9500;
+  --tint-green:  #34c759;
+  --tint-blue:   #007aff;
+  --tint-purple: #af52de;
+  --tint-teal:   #30b0c7;
+  --separator:  rgba(60, 60, 67, .12);
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:  0 4px 14px rgba(0,0,0,.08);
+  --shadow-lg:  0 8px 30px rgba(0,0,0,.12);
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-xl:  20px;
+  --safe-top:    env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+               "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.48;
+  letter-spacing: -0.015em;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Map ── */
+#map { width: 100%; height: 39vh; min-height: 265px; position: sticky; top: 0; z-index: 100; }
+.locate-btn {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
+  border: none; box-shadow: 0 1px 4px rgba(0,0,0,.18);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.locate-btn.active { color: #007aff; }
+@keyframes loc-pulse {
+  0%   { transform: scale(1); opacity: .55; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.loc-pulse {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: rgba(0,122,255,.25);
+  animation: loc-pulse 1.6s ease-out infinite;
+}
+
+/* ── Tabs ── */
+.tabs {
+  display: flex; gap: 6px; padding: 11px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  background: rgba(255,255,255,.86); -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px); position: sticky; top: 39vh; z-index: 99;
+  border-bottom: .5px solid var(--separator); scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex-shrink: 0; padding: 7px 15px; border-radius: 980px; border: none;
+  background: var(--bg-grouped); color: var(--text-secondary);
+  font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all .22s ease;
+  white-space: nowrap;
+}
+.tab:active { transform: scale(.96); }
+.tab.active { background: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(0,113,227,.28); }
+
+/* ── Main content ── */
+.content { max-width: 680px; margin: 0 auto; padding: 14px 16px calc(28px + var(--safe-bottom)); }
+
+/* ── Weather Segmented Control ── */
+.weather-bar {
+  display: flex; background: rgba(118,118,128,.12); padding: 3px;
+  border-radius: 11px; margin: 12px 0 14px; gap: 3px;
+}
+.w-btn {
+  flex: 1; border: none; background: transparent; padding: 7px 10px;
+  border-radius: 8.5px; font-size: 13px; font-weight: 600;
+  color: var(--text-secondary); cursor: pointer; transition: all .2s ease;
+}
+.w-btn.active {
+  background: #fff; color: var(--text-primary);
+  box-shadow: 0 1px 4px rgba(0,0,0,.1);
+}
+
+/* ── Overview ── */
+.hero { text-align: center; padding: 22px 16px 18px; }
+.hero h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
+.hero .subtitle { font-size: 15px; color: var(--text-secondary); margin-top: 6px; }
+.hero-tags { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+.hero-tag { font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: rgba(0,113,227,.09); color: var(--accent); }
+
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+.info-card { background: var(--bg-elevated); border-radius: var(--radius-lg); padding: 14px 15px; box-shadow: var(--shadow-sm); }
+.info-card .label { font-size: 11.5px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .02em; margin-bottom: 5px; }
+.info-card .value { font-size: 14px; font-weight: 600; line-height: 1.45; }
+
+/* ── Section headers ── */
+.section-head { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .03em; padding: 18px 0 8px; }
+
+/* ── Day header ── */
+.day-head { padding: 14px 0 6px; }
+.day-head h2 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+.day-head p { font-size: 14px; color: var(--text-secondary); margin-top: 3px; }
+
+/* ── Route bar ── */
+.route-bar { background: var(--bg-elevated); border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 14px; box-shadow: var(--shadow-sm); font-size: 13px; color: var(--text-secondary); line-height: 1.65; white-space: pre-line; border-left: 3.5px solid var(--accent); }
+.route-bar strong { color: var(--text-primary); }
+
+/* ── Timeline ── */
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 20px; bottom: 20px; width: 1.5px; background: var(--separator); }
+.tl-item { position: relative; margin-bottom: 11px; }
+.tl-dot { position: absolute; left: -20px; top: 18px; width: 10px; height: 10px; border-radius: 50%; z-index: 1; box-shadow: 0 0 0 3px var(--bg-secondary); }
+.tl-dot.food      { background: var(--tint-red); }
+.tl-dot.spot      { background: var(--tint-blue); }
+.tl-dot.hotel     { background: var(--tint-orange); }
+.tl-dot.drink     { background: var(--tint-purple); }
+.tl-dot.transport { background: var(--text-tertiary); }
+
+/* ── Card ── */
+.card { background: var(--bg-elevated); border-radius: var(--radius-md); padding: 14px 16px; box-shadow: var(--shadow-sm); transition: box-shadow .22s ease; cursor: pointer; }
+.card:active { box-shadow: var(--shadow-md); }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card .time { font-size: 12px; font-weight: 700; color: var(--text-tertiary); letter-spacing: .01em; }
+.w-tag { font-size: 11px; font-weight: 600; padding: 1.5px 7px; border-radius: 6px; }
+.w-tag.sunny { background: rgba(255,149,0,.12); color: #c96f00; }
+.w-tag.rainy { background: rgba(48,176,199,.14); color: #0e7c90; }
+.w-tag.both  { background: rgba(118,118,128,.1); color: var(--text-secondary); }
+
+.card .name { font-size: 16.5px; font-weight: 700; margin: 3px 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.card .desc { font-size: 13.8px; color: var(--text-secondary); line-height: 1.48; }
+
+/* Badge */
+.badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 4px; }
+.badge.food      { background: rgba(255,59,48,.11);  color: var(--tint-red); }
+.badge.spot      { background: rgba(0,122,255,.11);  color: var(--tint-blue); }
+.badge.drink     { background: rgba(175,82,222,.12); color: var(--tint-purple); }
+.badge.hotel     { background: rgba(255,149,0,.14);  color: #c96f00; }
+.badge.transport { background: rgba(142,142,147,.14);color: #636366; }
+
+/* Budget */
+.budget { display: inline-block; margin-top: 7px; padding: 3px 10px; background: var(--bg-grouped); border-radius: var(--radius-sm); font-size: 12px; color: var(--text-primary); font-weight: 600; }
+
+/* Payment */
+.pays { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+.pay { font-size: 11px; padding: 2px 7px; border-radius: 4px; font-weight: 600; }
+.pay.ok  { background: rgba(52,199,89,.12);  color: #1f8f3c; }
+.pay.no  { background: rgba(255,59,48,.08);  color: var(--tint-red); }
+.pay.idk { background: rgba(255,149,0,.12);  color: #c96f00; }
+
+/* Links row */
+.links { display: flex; gap: 7px; margin-top: 10px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 7px 12px; border-radius: var(--radius-sm);
+  font-size: 12.5px; font-weight: 600; border: none; cursor: pointer;
+  text-decoration: none !important; transition: filter .2s;
+}
+.btn:active { filter: brightness(.9); }
+.btn.nav    { background: var(--accent); color: #fff; }
+.btn.xhs    { background: #ff2442; color: #fff; }
+.btn.note   { background: rgba(255,36,66,.11); color: #d91632; }
+.btn.dp     { background: #ff9500; color: #fff; }
+.btn.rsv    { background: var(--tint-green); color: #fff; }
+
+/* Action Sheet */
+.as-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(0,0,0,.35); backdrop-filter: blur(2px);
+  display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .25s;
+}
+.as-overlay.show { opacity: 1; pointer-events: auto; }
+.as-sheet {
+  width: 100%; max-width: 420px;
+  padding: 0 8px 34px;
+  transform: translateY(100%); transition: transform .3s cubic-bezier(.22,1,.36,1);
+}
+.as-overlay.show .as-sheet { transform: translateY(0); }
+.as-group {
+  background: rgba(255,255,255,.92); backdrop-filter: blur(20px);
+  border-radius: 14px; overflow: hidden; margin-bottom: 8px;
+}
+.as-group .as-item {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 16px; font-size: 17px; color: #007aff; font-weight: 500;
+  border: none; background: none; width: 100%; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.as-group .as-item + .as-item { border-top: .5px solid rgba(0,0,0,.12); }
+.as-group .as-item:active { background: rgba(0,0,0,.06); }
+.as-cancel { font-weight: 600; }
+
+/* Details — default open */
+.details {
+  margin-top: 10px; padding-top: 10px;
+  border-top: .5px solid var(--separator);
+  font-size: 12.8px; color: var(--text-secondary); line-height: 1.62;
+}
+.details.closed { display: none; }
+
+/* ── Overview day list ── */
+.day-list .card { margin-bottom: 8px; }
+.day-list .card .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+
+/* ── Summary cards ── */
+.pay-summary { background: var(--bg-elevated); border-radius: var(--radius-md); padding: 14px 16px; box-shadow: var(--shadow-sm); font-size: 13px; line-height: 1.7; margin-bottom: 10px; }
+.pay-summary h4 { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+.pay-summary .warn { color: var(--tint-red); font-weight: 600; }
+.pay-summary .ok-text { color: #1f8f3c; font-weight: 600; }
+
+/* ── Legend ── */
+.legend { display: flex; gap: 14px; flex-wrap: wrap; padding: 8px 0; font-size: 12px; color: var(--text-secondary); }
+.legend-item { display: flex; align-items: center; gap: 5px; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* ── Leaflet overrides ── */
+.leaflet-popup-content-wrapper { border-radius: var(--radius-md) !important; box-shadow: var(--shadow-lg) !important; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif !important; }
+.leaflet-popup-content { font-size: 13.5px !important; line-height: 1.5 !important; margin: 11px 13px !important; }
+.leaflet-popup-content a { color: var(--accent) !important; font-weight: 600; }
+.leaflet-popup-tip { background: #fff !important; }
+.leaflet-control-zoom a { width: 34px !important; height: 34px !important; line-height: 34px !important; font-size: 16px !important; border-radius: 10px !important; background: rgba(255,255,255,.88) !important; -webkit-backdrop-filter: blur(10px) !important; backdrop-filter: blur(10px) !important; border: .5px solid var(--separator) !important; color: var(--text-primary) !important; }
+.leaflet-control-zoom { border-radius: 12px !important; overflow: hidden; box-shadow: var(--shadow-md) !important; border: none !important; }
+.leaflet-control-attribution { font-size: 9px !important; opacity: .5; }
+</style>
+</head>
+<body>
+
+<div id="map"></div>
+<div class="tabs" id="tabs"></div>
+<div class="content" id="content"></div>
+
+<script>
+// ╔══════════════════════════════════════════════════════════════╗
+// ║  BOOKED HOTELS & 7-DAY TAIWAN SOLO TRIP DATA                 ║
+// ╚══════════════════════════════════════════════════════════════╝
+
+const HOTELS = [
+  { name: 'H. Fun Hotel 高芳大旅社（高雄 12/19）', lat: 22.6042, lng: 120.3253, addr: '高雄市前镇区瑞和街272号' },
+  { name: 'Flow stay 随波逐流（台南 12/20–22）', lat: 22.9918, lng: 120.2104, addr: '台南市中西区青年路175号' },
+  { name: 'Just Live Hostel 享住青旅（台北 12/22–25）', lat: 25.0457, lng: 121.5152, addr: '台北市中正区馆前路8号B1' }
+];
+
+const XHS_NOTES = {
+  tainanSolo: 'https://www.xiaohongshu.com/search_result/6af6bd3b000000001c033367?xsec_token=AB2okU3iPlDbn3bZ6-oheEwhc-CfyAMXfLIk4mc5TVKiE=',
+  jiufenCafe: 'https://www.xiaohongshu.com/search_result/6a62e625000000000c003000?xsec_token=ABCZs4kjFZb8zO8sOqa7Tyd4umIiX9cGnfCeM6lZ-SYT4=',
+  taipeiCafe: 'https://www.xiaohongshu.com/search_result/6ae825820000000025039f11?xsec_token=ABtU67BGFIJ9edNcTQgqXEa26BmkXw3uzM6gVG0lp5mWU='
+};
+
+const DAYS = [
+  { id: 0, label: '总览', color: '#0071e3', locations: [] },
+
+  // ────────────────────── DAY 1 ──────────────────────
+  {
+    id: 1,
+    label: 'D1 高雄落地',
+    date: '12月19日（周六）· 高雄前镇 / 美丽岛',
+    title: 'D1 高雄落地轻安置 & 经典宵夜',
+    color: '#ff9500',
+    routeNote: '✈️ 20:15 落地高雄机场 → 打车12分钟先放行李（或红线2站至凯旋转轻轨2站至篱仔内C1） → 捷运美丽岛站看光之穹顶 + 老江全熟蛋吐司宵夜',
+    locations: [
+      {
+        name: '高雄国际机场（UO134 落地）', lat: 22.5771, lng: 120.3500,
+        type: 'transport', weather: 'both', time: '20:15',
+        desc: '18:50 香港T2起飞 → 20:15 落地高雄国际航站楼',
+        detail: '💡 落地三件事：\n1. 在入境大厅 ATM 取台币现金（台南小吃/夜市/天灯刚需）\n2. 买或充值「悠游卡 EasyCard」（捷运/轻轨/台铁区间车/公车通用）\n3. 夜晚带行李建议直接打车约12分钟到酒店（约NT$180–220），或搭捷运红线2站到凯旋站换轻轨至篱仔内站。',
+        pay: { cash: 1, easycard: 1, card: 1 },
+        gmap: '高雄國際機場'
+      },
+      {
+        name: 'H. Fun Hotel（高芳大旅社）', lat: 22.6042, lng: 120.3253,
+        type: 'hotel', weather: 'both', time: '21:15',
+        desc: '前镇区瑞和街272号2-3楼 · 轻轨「篱仔内站 C1」步行2分钟',
+        detail: '已订 1 晚（次日 11:00 退房）。周边瑞隆路本身就是在地生活圈，便利店齐全。',
+        gmap: '高雄市前鎮區瑞和街272號'
+      },
+      {
+        name: '捷运美丽岛站 · 光之穹顶', lat: 22.6314, lng: 120.3020,
+        type: 'spot', weather: 'both', time: '21:50',
+        desc: '站内地下B1玻璃艺术穹顶（晴雨均不淋雨），1号口出站即达宵夜',
+        budget: '免费（站内）',
+        detail: '世界最美地铁站之一，位于地下穿堂层，即使下雨也不受影响。看完从 1 号出口步行 3 分钟即到老江总店。',
+        xhsKeyword: '高雄 美丽岛 光之穹顶',
+        gmap: '捷運美麗島站'
+      },
+      {
+        name: '老江红茶牛奶（南台总店）', lat: 22.6326, lng: 120.3005,
+        type: 'food', weather: 'both', time: '22:10',
+        desc: '24小时营业70年老店 · 炭焙红茶牛奶 + 现烤火腿蛋吐司（室内冷气座）',
+        budget: 'NT$105–120',
+        detail: '⚠️ 安心点单口令：默认煎蛋为流心半熟蛋，点单请直接跟店员说「火腿蛋吐司，蛋要全熟」！\n招牌红茶牛奶带独特冰镇炭焙茶香，配烤到微焦的吐司，单人零排队。',
+        pay: { cash: 1, linepay: 0.5 },
+        xhsKeyword: '高雄 老江红茶牛奶 总店',
+        dianpingKeyword: '老江红茶牛奶 南台路',
+        gmap: '老江紅茶牛奶+南台總店'
+      },
+      {
+        name: '六合观光夜市（顺逛郑老牌木瓜牛奶）', lat: 22.6322, lng: 120.3001,
+        type: 'food', weather: 'sunny', time: '22:40',
+        desc: '☀️ 晴天顺逛：就在老江总店路口转角，买杯现打木瓜牛奶散步即回',
+        budget: 'NT$70',
+        detail: '离老江仅50米，零绕路！不吃生猛海鲜大摊，只买路口「郑老牌木瓜牛奶」（NT$70）感受南台湾夜风即可。',
+        pay: { cash: 1 },
+        xhsKeyword: '高雄 六合夜市 郑老牌木瓜牛奶',
+        gmap: '六合觀光夜市'
+      }
+    ]
+  },
+
+  // ────────────────────── DAY 2 ──────────────────────
+  {
+    id: 2,
+    label: 'D2 高雄→台南',
+    date: '12月20日（周日）· 高雄盐埕驳二 → 台南孔庙 & 花园夜市',
+    title: 'D2 轻轨港湾漫游 → 台铁赴台南 & 周日花园夜市',
+    color: '#34c759',
+    routeNote: '🚃 门口篱仔内站搭轻轨看海港 → 驳二/栈贰库 → 盐埕平价老店午餐 → 台铁高雄至台南（35分钟） → 南美馆2馆/窄门咖啡（周一休馆故必周日逛！） → 晚上晴天花园夜市 / 雨天度小月+林百货',
+    locations: [
+      {
+        name: '驳二艺术特区 & 大港桥', lat: 22.6199, lng: 120.2817,
+        type: 'spot', weather: 'sunny', time: '10:15',
+        desc: '☀️ 晴天主线：从酒店门口篱仔内C1搭轻轨直达驳二大义站，沿海港看旋转大港桥与海风仓库群',
+        budget: '户外免费',
+        detail: '退房后若带行李箱可先寄存在高雄车站或盐埕埔站置物柜；轻轨沿海湾行驶风景极美。',
+        pay: { easycard: 1 },
+        xhsKeyword: '高雄 驳二艺术特区 大港桥',
+        gmap: '駁二藝術特區'
+      },
+      {
+        name: '栈贰库 KW2（全室内海景百年仓库）', lat: 22.6188, lng: 120.2768,
+        type: 'spot', weather: 'rainy', time: '10:15',
+        desc: '🌧️ 雨天切换：轻轨哈玛星/驳二蓬莱站旁，全室内冷气文创仓库，隔着落地窗看高雄港轮船不淋雨',
+        budget: '免费入场',
+        detail: '百年码头仓库改建，里面全是文创小店、手作甜品与临海落地窗座位，下雨刮风也能舒舒服服看海。',
+        pay: { cash: 1, card: 1, easycard: 1 },
+        xhsKeyword: '高雄 栈贰库',
+        gmap: '棧貳庫+KW2'
+      },
+      {
+        name: '港园牛肉面（盐埕总店）', lat: 22.6211, lng: 120.2859,
+        type: 'food', weather: 'both', time: '12:00',
+        desc: '高雄70年口碑第一 · 必点「牛肉拌面」（纯大块软烂全熟牛腱肉 + 附牛骨清汤）',
+        budget: 'NT$140',
+        detail: '✅ 100%无内脏、全熟软烂！从驳二步行仅5分钟。\n⚠️ 点单口令：直接点「牛肉拌面」（蒜香酱汁拌Q弹宽扁面，铺满厚切牛腱肉），避开猪脚面即可。室内冷气充足，翻台极快（≤10分钟）。',
+        pay: { cash: 1 },
+        xhsKeyword: '高雄 港园牛肉面 牛肉拌面',
+        dianpingKeyword: '港园牛肉面 盐埕',
+        gmap: '港園牛肉麵'
+      },
+      {
+        name: '高雄婆婆冰（盐埕旗舰店）', lat: 22.6238, lng: 120.2836,
+        type: 'drink', weather: 'both', time: '12:55',
+        desc: '距港园步行4分钟 · 1946年古早味手工芋泥红豆冰 / 水果冰',
+        budget: 'NT$80–110',
+        detail: '盐埕甜品老字号，手工熬煮芋泥绵密不死甜，室内座位宽敞，吃完正好搭捷运去高雄火车站。',
+        pay: { cash: 1 },
+        xhsKeyword: '高雄婆婆冰 盐埕',
+        dianpingKeyword: '高雄婆婆冰',
+        gmap: '高雄婆婆冰+旗艦店'
+      },
+      {
+        name: '台铁高雄站 → 台铁台南站', lat: 22.9971, lng: 120.2129,
+        type: 'transport', weather: 'both', time: '14:10',
+        desc: '车程仅32–45分钟，班次极密（区间快直接刷悠游卡即上车），台南站出站步行10分钟到民宿',
+        budget: 'NT$68–106',
+        detail: '台铁台南站就在市中心古迹圈（比郊区高铁站顺路太多！），从前站出口沿北门路转青年路步行750米即达民宿。',
+        pay: { easycard: 1, cash: 1, card: 1 },
+        gmap: '台南火車站'
+      },
+      {
+        name: 'Flow stay（随波。逐流）', lat: 22.9918, lng: 120.2104,
+        type: 'hotel', weather: 'both', time: '15:30',
+        desc: '中西区青年路175号 · 16:00入住（已订2晚），步行6–8分钟直达孔庙与南美馆',
+        detail: '处于台南火车站与孔庙商圈正中间黄金支点，周边东菜市、炮店米糕步行均在4分钟内。',
+        gmap: '台南市中西區青年路175號'
+      },
+      {
+        name: '台南市美术馆 2 馆 & 国立台湾文学馆', lat: 22.9904, lng: 120.2048,
+        type: 'spot', weather: 'both', time: '16:15',
+        desc: '距民宿步行8分钟 · 必在周日逛（周一两馆均休馆！）纯白几何建筑看夕阳 / 雨天逛室内百年州厅文学展',
+        budget: '南美馆 NT$200 / 文学馆免费',
+        detail: '☀️ 晴天在南美馆2馆纯白阶梯拍光影夕阳；🌧️ 雨天进南美馆室内展厅 + 马路斜对面免费的国立台湾文学馆（日治台南州厅古迹）。',
+        pay: { cash: 1, card: 1, easycard: 1 },
+        xhsKeyword: '台南市美术馆2馆',
+        gmap: '臺南市美術館2館'
+      },
+      {
+        name: '窄门咖啡馆', lat: 22.9899, lng: 120.2043,
+        type: 'drink', weather: 'both', time: '17:30',
+        desc: '孔庙正对面 · 侧身挤进38公分窄巷，在百年日治老洋楼窗边喝咖啡吃重乳酪蛋糕',
+        budget: 'NT$180–260',
+        detail: '周日营业至20:00（周三公休）。二楼木地板窗外就是孔庙老榕树，一个人坐窗边极有府城老派情调。',
+        pay: { cash: 1 },
+        xhs: XHS_NOTES.tainanSolo,
+        xhsKeyword: '台南 窄门咖啡',
+        dianpingKeyword: '窄门咖啡 台南',
+        gmap: '窄門咖啡'
+      },
+      {
+        name: '花园夜市（周日限定营业！）', lat: 23.0103, lng: 120.1997,
+        type: 'food', weather: 'sunny', time: '19:15',
+        desc: '☀️ 晴天晚餐：台南最大夜市（周日必冲，周一无花园夜市！）无内脏平价五件套',
+        budget: 'NT$160–240',
+        detail: '✅ 无内脏精选点单：\n1. 二师兄古早味卤味（现炒卤香，专挑豆干/甜不辣/小鸡腿）\n2. 统大碳烤香鸡排\n3. 陈家阿嬷拔丝地瓜\n4. 董家冰烧麻糬（热花生芝麻麻糬）\n5. 阿美甘草芭乐（解腻）。\n从孔庙打车约12分钟即达。',
+        pay: { cash: 1 },
+        xhs: XHS_NOTES.tainanSolo,
+        xhsKeyword: '台南 花园夜市 必吃',
+        dianpingKeyword: '花园夜市 台南',
+        gmap: '台南花園夜市'
+      },
+      {
+        name: '林百货 & 度小月担仔面（中正旗舰店）', lat: 22.9922, lng: 120.2028,
+        type: 'food', weather: 'rainy', time: '19:00',
+        desc: '🌧️ 雨天晚餐切换：大雨天露天花园夜市不出摊！改在南美馆旁步行3分钟吃担仔面+逛日治五层古迹百货',
+        budget: 'NT$140–220',
+        detail: '度小月就在林百货斜对面：一碗鲜虾肉燥担仔面（NT$90）+ 黄金虾卷，全熟零内脏、室内干净精致；饭后逛1932年指针式电梯古迹「林百货」选文创手信。',
+        pay: { cash: 1, card: 1 },
+        xhsKeyword: '台南 林百货 度小月',
+        dianpingKeyword: '度小月担仔面 中正路',
+        gmap: '度小月擔仔麵+台南中正旗艦店'
+      }
+    ]
+  },
+
+  // ────────────────────── DAY 3 ──────────────────────
+  {
+    id: 3,
+    label: 'D3 台南全日',
+    date: '12月21日（周一）· 奇美博物馆 → 国华街 → 安平 → 老宅药膳&夜咖',
+    title: 'D3 奇美纯白宫殿 → 国华街小吃三连 → 安平日落 & 百年老宅夜',
+    color: '#ff3b30',
+    routeNote: '🏛️ 周一奇美博物馆正常开馆且清净（台铁台南→保安仅9分钟！） → 国华街50米无内脏三连（周二公休故必周一吃！） → 晴天安平豆花+渔光岛日落 / 雨天赤嵌楼+戎馆室内古迹 → 博仁堂一人药膳盅 + 永乐市场2F秘氏夜间咖啡',
+    locations: [
+      {
+        name: '奇美博物馆 Chimei Museum', lat: 22.9348, lng: 120.2261,
+        type: 'spot', weather: 'both', time: '09:30',
+        desc: '周一正常开放（周三才休！）· 台铁台南站坐区间车9分钟到保安站即达，常设展西洋艺术/乐器/动物四厅极震撼',
+        budget: '常设展 NT$200',
+        detail: '🚆 顺路交通：民宿走10分钟到台南站 → 刷悠游卡搭台铁区间车2站到「保安站」（NT$15，9分钟）→ ☀️晴天穿公园步行10分钟拍阿波罗喷泉；🌧️雨天出保安站打车3分钟直达正门室内深逛3.5小时。',
+        pay: { cash: 1, card: 1, easycard: 1 },
+        xhsKeyword: '台南 奇美博物馆 攻略',
+        gmap: '奇美博物館'
+      },
+      {
+        name: '国华街无内脏三连：一味品碗粿 + 金得春卷 + 修安豆花', lat: 22.9977, lng: 120.1993,
+        type: 'food', weather: 'both', time: '13:00',
+        desc: '三家相距不到50米（有骑楼遮雨棚）· ⚠️一味品与金得周二均公休，务必锁定今天周一吃！',
+        budget: '合计 NT$150（三样）',
+        detail: '✅ 100%零内脏核验通过：\n1. 一味品碗粿（必比登，NT$40）：纯在来米浆+火烧虾仁+猪肉块，Q弹咸香；\n2. 金得春卷（斜对面，NT$55）：虾仁高丽菜猪肉花生糖粉，平底锅微煎酥皮；\n3. 修安扁担豆花（步行30米，NT$55）：手工粉粿+传统豆花。',
+        pay: { cash: 1 },
+        xhs: XHS_NOTES.tainanSolo,
+        xhsKeyword: '台南 国华街 一味品碗粿 金得春卷',
+        dianpingKeyword: '一味品碗粿',
+        gmap: '一味品碗粿'
+      },
+      {
+        name: '赤嵌楼（国定古迹，周一开放）', lat: 22.9975, lng: 120.2028,
+        type: 'spot', weather: 'both', time: '14:20',
+        desc: '从国华街步行6分钟即达 · 荷兰普罗民遮城遗址与红瓦飞檐锦鲤池，晴雨皆宜',
+        budget: '门票 NT$70',
+        detail: '顺路可看马路对面的祀典武庙红墙。若下雨不想去海边，下午可在赤嵌楼+国华街+正兴街戎馆（室内古迹戏院）慢逛。',
+        pay: { cash: 1, easycard: 1 },
+        xhsKeyword: '台南 赤嵌楼',
+        gmap: '赤崁樓'
+      },
+      {
+        name: '安平树屋 & 同记安平豆花（总店）', lat: 23.0035, lng: 120.1598,
+        type: 'spot', weather: 'sunny', time: '15:30',
+        desc: '☀️ 晴天海岸线：巨型百年榕树盘根老仓库奇观 + 顺路吃一碗40年老字号竹炭黑豆柠檬豆花',
+        budget: '树屋 NT$70 + 豆花 NT$45',
+        detail: '从赤嵌楼搭2路公车或打车约15分钟即达。同记安平豆花（安北路433号）就在去海边顺路上，白豆花/黑豆豆花细嫩清爽。',
+        pay: { cash: 1, easycard: 0.5 },
+        xhsKeyword: '台南 安平树屋 同记安平豆花',
+        gmap: '安平樹屋'
+      },
+      {
+        name: '渔光岛月牙湾（台湾海峡日落）', lat: 22.9818, lng: 120.1562,
+        type: 'spot', weather: 'sunny', time: '16:50',
+        desc: '☀️ 晴天高光：穿过森林木栈道就是黑沙滩与大海，17:15看冬日金色夕阳沉入海峡',
+        budget: '免费',
+        detail: '12月日落约17:15–17:20，建议16:45前到；日落后海风转凉记得披防风外套，直接叫Uber回中西区神农街（约15分钟）。',
+        xhsKeyword: '台南 渔光岛 日落',
+        gmap: '漁光島'
+      },
+      {
+        name: '矮仔成虾仁饭（中西区顺路备选）', lat: 22.9888, lng: 120.1973,
+        type: 'food', weather: 'rainy', time: '16:30',
+        desc: '🌧️ 雨天不去海边时的顺路加餐：百年柴鱼高汤火烧虾仁饭（室内座）',
+        budget: 'NT$70–90',
+        detail: '⚠️ 安心点单口令：纯火烧虾仁+湿润高汤米饭零内脏；若加点招牌煎鸭蛋，记得跟店员说「鸭蛋要煎全熟」！',
+        pay: { cash: 1 },
+        xhsKeyword: '台南 矮仔成虾仁饭',
+        dianpingKeyword: '矮仔成虾仁饭',
+        gmap: '矮仔成蝦仁飯'
+      },
+      {
+        name: '博仁堂（米其林必比登 · 单人药膳老宅）', lat: 22.9972, lng: 120.2007,
+        type: 'food', weather: 'both', time: '18:45',
+        desc: '赤嵌楼与神农街正中间（步行4分钟）· 百年中药铺改建老宅，「一人一盅」热炖鸡汤套餐（⚠️周二休，必周一吃！）',
+        budget: 'NT$230–280（全套）',
+        detail: '✅ 独旅平价精致天花板：不用凑大桌！一人一份「十全大补鸡腿盅」或「何首乌排骨盅」+ 麻油面线 + 冰糖银耳甜汤，100%全熟温润无内脏，冬季夜晚喝完通体舒畅。',
+        pay: { cash: 1 },
+        xhsKeyword: '台南 博仁堂 药膳',
+        dianpingKeyword: '博仁堂 台南',
+        gmap: '博仁堂+台南'
+      },
+      {
+        name: '神农街灯笼夜散步 & 台南·秘氏咖啡', lat: 22.9976, lng: 120.1977,
+        type: 'drink', weather: 'both', time: '20:15',
+        desc: '不喝酒的绝美夜晚（营业至22:00）：逛完神农街古巷灯笼，走3分钟上永乐市场2楼1960老香港秘境喝手冲吃提拉米苏',
+        budget: 'NT$160–240',
+        detail: '秘氏咖啡藏在国华街永乐市场二楼老居民楼里（周一营业，周三/四休），推门像走进《花样年华》片场，安静温暖，完美替代酒吧夜生活。',
+        pay: { cash: 1 },
+        xhsKeyword: '台南 秘氏咖啡 永乐市场',
+        dianpingKeyword: '秘氏咖啡 台南',
+        gmap: '台南秘氏咖啡'
+      }
+    ]
+  },
+
+  // ────────────────────── DAY 4 ──────────────────────
+  {
+    id: 4,
+    label: 'D4 台南→台北',
+    date: '12月22日（周二）· 台南民宿步行圈早午餐 → 台铁北上 → 大稻埕 & 宁夏夜市',
+    title: 'D4 台南古早味收官 → 台铁北上台北 → 大稻埕 & 宁夏夜市',
+    color: '#af52de',
+    routeNote: '🍚 民宿门口步行3–4分钟吃炮店米糕 + 买阿美20元现包麻糍上火车 → 台铁EMU3000直达台北车站 → 步行5分钟住进青旅 → 晴天大稻埕河岸+宁夏夜市 / 雨天中山地下书街一路不淋雨逛到诚品南西',
+    locations: [
+      {
+        name: '无名米糕（炮店米糕）', lat: 22.9936, lng: 120.2081,
+        type: 'food', weather: 'both', time: '09:35',
+        desc: '距 Flow stay 民宿步行仅4分钟！小红书独旅高赞回访老店（周日休、周二09:30开门）',
+        budget: 'NT$80–110',
+        detail: '✅ 零内脏必点：小份糯米肉燥鱼松米糕（NT$30）+ 鲜甜蛤仔汤（NT$50），糯米粒粒分明咸甜适口，单人百元台币不到吃超满足。',
+        pay: { cash: 1 },
+        xhs: XHS_NOTES.tainanSolo,
+        xhsKeyword: '台南 无名米糕 炮店米糕',
+        dianpingKeyword: '炮店米糕 台南',
+        gmap: '無名米糕+炮店米糕'
+      },
+      {
+        name: '阿美现烤古早味蛋糕（东菜市总店）', lat: 22.9927, lng: 120.2096,
+        type: 'drink', weather: 'both', time: '10:20',
+        desc: '距民宿步行仅2分钟（民权路一段88号）· 买门口现包芝麻花生麻糍（NT$20/粒）+ 浓香大蛋挞带上火车吃',
+        budget: 'NT$65–120',
+        detail: '甜品控宝藏老铺！现做麻糍每天中午前就抢光（芝麻加花生口味封神），再买一枚大蛋挞或芋泥古早味蛋糕，在北上台铁上配茶绝配。',
+        pay: { cash: 1 },
+        xhs: XHS_NOTES.tainanSolo,
+        xhsKeyword: '台南 阿美现烤古早味蛋糕 麻糍',
+        gmap: '阿美現烤古早味蛋糕+民權路'
+      },
+      {
+        name: '台铁台南站 → 台北车站（EMU3000 新自强号）', lat: 25.0478, lng: 121.5170,
+        type: 'transport', weather: 'both', time: '11:30',
+        desc: '11:00退房步行10分钟进台南站 · 提前28天抢「自强(3000)/普悠玛」约3小时20分直达台北车站',
+        budget: '一般座 NT$738',
+        detail: '⚠️ 订票铁律：用「台铁e訂通」App 认准标有「自强(3000)」或「普悠玛」班次（线上刷卡，直接刷手机QR码进站），避开4.5小时以上的旧车次。',
+        pay: { card: 1, cash: 1 },
+        reserve: 'https://www.railway.gov.tw/',
+        gmap: '台北車站'
+      },
+      {
+        name: 'Just Live Hostel（享住青旅）', lat: 25.0457, lng: 121.5152,
+        type: 'hotel', weather: 'both', time: '15:30',
+        desc: '中正区馆前路8号B1 · 台北车站正对面（Z4出口步行4分钟），已订3晚（12/22–12/25）',
+        detail: '交通王炸支点：台铁、捷运红/蓝线、桃园机场捷运A1全部在步行5–6分钟圈内；今晚记得看明后两天瑞芳降雨预报决定是否互换D5/D6。',
+        gmap: '台北市中正區館前路8號'
+      },
+      {
+        name: '迪化街骑楼 & 幻猻家珈琲 Pallas Cafe', lat: 25.0558, lng: 121.5101,
+        type: 'drink', weather: 'both', time: '16:40',
+        desc: '红砖巴洛克老街散步 + 安静日式老屋喝自家烘焙手冲配手工焦糖布丁（平价不超预算）',
+        budget: 'NT$260–320',
+        detail: '迪化街全程有百年红砖骑楼遮阴避小雨；顺路还能买一颗50元的「蔡记麦芽糖草莓大福」或「妙口肉包（NT$25）」。',
+        pay: { cash: 1 },
+        xhs: XHS_NOTES.taipeiCafe,
+        xhsKeyword: '台北 大稻埕 幻猻家珈琲',
+        dianpingKeyword: '幻猻家珈琲',
+        gmap: '幻猻家珈琲+Pallas+Cafe'
+      },
+      {
+        name: '大稻埕码头货柜市集（淡水河晚风）', lat: 25.0569, lng: 121.5076,
+        type: 'spot', weather: 'sunny', time: '17:30',
+        desc: '☀️ 晴天傍晚：从迪化街水门走出去3分钟就是淡水河岸，看夕阳余晖与河岸灯串亮起',
+        budget: '免费',
+        detail: '吹完河风沿着民生西路直走12分钟就能笔直走进宁夏夜市，完全是一条直线不绕弯！',
+        xhsKeyword: '台北 大稻埕码头 日落',
+        gmap: '大稻埕碼頭貨櫃市集'
+      },
+      {
+        name: '诚品 R79 中山地下书街 → 诚品生活南西', lat: 25.0523, lng: 121.5204,
+        type: 'spot', weather: 'rainy', time: '17:30',
+        desc: '🌧️ 雨天切换：从台北车站直接走地下通道进全台最长地下书街R79，全程滴雨不沾直通中山站诚品南西！',
+        budget: '免费逛书店',
+        detail: '台北车站地下迷宫神仙路线：沿中山地下街R7–R10一路都是独立书柜、黑胶与文创插画展，尽头直接连通诚品生活南西5F书店（营业至22:00）。',
+        pay: { card: 1, easycard: 1, cash: 1 },
+        xhsKeyword: '台北 诚品R79 中山地下书街',
+        gmap: '誠品生活南西'
+      },
+      {
+        name: '宁夏夜市 & 豆花庄（无内脏平价四件套）', lat: 25.0555, lng: 121.5153,
+        type: 'food', weather: 'both', time: '19:15',
+        desc: '离大稻埕与中山站均步行10分钟 · 必比登方家鸡肉饭 + 刘芋仔蛋黄芋饼 + 蚵仔煎 + 豆花庄花生芋头豆花',
+        budget: '合计 NT$210–250',
+        detail: '✅ 零内脏避坑清单（避开猪肝荣仔）：\n1. 方家鸡肉饭（必比登，鸡丝饭+卤豆腐 NT$85）\n2. 刘芋仔蛋黄芋饼/香酥芋丸（流动快，NT$35/颗）\n3. 圆环边蚵仔煎（NT$95）\n4. 豆花庄（宁夏路49号有宽敞室内座，花生粉圆豆花 NT$65）。\n注：若下大雨不想走露天摊，直接进旁边室内豆花庄+诚品南西B1美食层。',
+        pay: { cash: 1, easycard: 0.5 },
+        xhsKeyword: '台北 宁夏夜市 刘芋仔 方家鸡肉饭 豆花庄',
+        dianpingKeyword: '宁夏夜市',
+        gmap: '寧夏夜市'
+      }
+    ]
+  },
+
+  // ────────────────────── DAY 5 ──────────────────────
+  {
+    id: 5,
+    label: 'D5 十分·九份',
+    date: '12月23日（周三）· 瑞芳平溪线十分放天灯 → 九份海景茶屋（可与24号按天气互换）',
+    title: 'D5 山城铁道放天灯 & 九份黄昏红灯笼海景茶屋',
+    color: '#007aff',
+    routeNote: '🚂 台北车站台铁42分钟直达瑞芳 → 换平溪线先去十分（平溪线1小时1班，先拍回程表！晴天走瀑布+天灯，雨天砍掉湿滑瀑布直接在车站骑楼放防泼水天灯） → 下午788公车上九份看17:00亮灯 → 晚上965快速公车直达北门/西门回青旅',
+    locations: [
+      {
+        name: '台北车站 → 瑞芳站（换乘平溪线）', lat: 25.1089, lng: 121.8062,
+        type: 'transport', weather: 'both', time: '09:00',
+        desc: '青旅步行5分钟进台北车站，刷悠游卡搭台铁区间快约42分钟直达瑞芳站，站内换乘平溪线小火车',
+        budget: '台铁 NT$49 + 平溪线 NT$20',
+        detail: '⚠️ 生死线提醒：瑞芳往十分的平溪线小火车约 1 小时才 1 班！一到瑞芳/十分月台先用手机拍下最新回程时刻表，提早15分钟回月台候车。',
+        pay: { easycard: 1, cash: 1 },
+        gmap: '瑞芳車站'
+      },
+      {
+        name: '十分瀑布公园', lat: 25.0488, lng: 121.7875,
+        type: 'spot', weather: 'sunny', time: '10:50',
+        desc: '☀️ 晴天/阴天走：台版尼加拉大瀑布，从十分车站步行约20分钟平缓栈道，阳光下水雾常现彩虹',
+        budget: '免费入园',
+        detail: '🌧️ 雨天果断跳过此点！雨天去瀑布步道湿滑且费鞋，直接留在十分车站旁骑楼放天灯、早点上九份茶屋听雨更舒服。',
+        xhsKeyword: '台北 十分瀑布',
+        gmap: '十分瀑布'
+      },
+      {
+        name: '十分老街铁道放天灯 & 溜哥鸡翅包饭', lat: 25.0456, lng: 121.7778,
+        type: 'spot', weather: 'both', time: '12:30',
+        desc: '火车贴着老街骑楼穿过！天灯涂有防泼水油纸，晴天或中小雨都能放；顺手买一根去骨鸡翅包炒饭当简餐',
+        budget: '单色天灯 NT$200 + 鸡翅包饭 NT$75',
+        detail: '✨ 独旅零尴尬：十分天灯店员都是拍照录像老手，一个人去也会帮你多角度拍写愿望+松手升空全过程！溜哥烧烤鸡翅包饭就在车站铁道旁（纯鸡翅包火腿蛋炒饭，无内脏）。',
+        pay: { cash: 1 },
+        xhsKeyword: '十分老街 放天灯 一个人',
+        dianpingKeyword: '十分老街',
+        gmap: '十分老街'
+      },
+      {
+        name: '阿柑姨芋圆（九份山顶观海走廊）', lat: 25.1095, lng: 121.8453,
+        type: 'food', weather: 'both', time: '15:45',
+        desc: '瑞芳站搭788公车上九份 · 55台币吃出无敌海景！买一碗热综合芋圆端进最里面室内观海长窗边坐着吃',
+        budget: 'NT$55',
+        detail: '平价天花板！位于竖崎路最高处九份国小阶梯下，室内有顶观海长廊不怕下雨。顺路在老街买一份「护理长的店蜂蜜卤味」（挑百页豆腐/甜不辣/花椰菜 NT$100，避开内脏）。',
+        pay: { cash: 1 },
+        xhsKeyword: '九份 阿柑姨芋圆 海景座位',
+        dianpingKeyword: '阿柑姨芋圆',
+        gmap: '阿柑姨芋圓'
+      },
+      {
+        name: 'hima cafe｜暇·咖啡（大片海景落地窗）', lat: 25.1085, lng: 121.8435,
+        type: 'drink', weather: 'sunny', time: '16:20',
+        desc: '☀️ 晴/阴天咖啡甜品首选：小红书536赞爆款，整面巨型落地玻璃直望深澳湾大海 + 招牌焦糖布丁（平价不超400）',
+        budget: '咖啡+布丁 NT$330–380',
+        detail: '地址：竖崎路18号（近九份派出所，很顺路！）。\n⚠️ 避坑提醒：不接受预约、现场候位、限时90分钟，一般营业至17:00–18:00，出发前扫一眼店家IG（@hima.cafe_）确认无临时店休。',
+        pay: { cash: 1 },
+        xhs: XHS_NOTES.jiufenCafe,
+        xhsKeyword: '九份 hima cafe 暇咖啡',
+        gmap: 'hima+cafe+暇咖啡+九份'
+      },
+      {
+        name: '海悦楼景观茶坊（正拍阿妹茶楼红灯笼全景）', lat: 25.1083, lng: 121.8441,
+        type: 'drink', weather: 'rainy', time: '16:20',
+        desc: '🌧️ 雨天避雨久坐首选（晴天傍晚也极推）：阿妹茶楼正对面，室内玻璃窗隔绝风雨直拍阿妹汤屋亮灯全景，不赶人',
+        budget: '单点茶饮/简餐小火锅 NT$260–420',
+        detail: '平价点法：无需买昂贵多人茶叶礼盒，单点一杯热台湾高山茶+茶点或一人份热腾腾风味小火锅约 NT$280–420，就能在室内温暖靠窗位一直坐到 17:00 红灯笼全亮！',
+        pay: { cash: 1, card: 1 },
+        xhsKeyword: '九份 海悦楼 机位',
+        dianpingKeyword: '海悦楼茶坊 九份',
+        gmap: '海悅樓景觀茶坊'
+      },
+      {
+        name: '九份竖崎路红灯笼夜拍 → 965快速公车直返台北', lat: 25.1098, lng: 121.8436,
+        type: 'transport', weather: 'both', time: '19:15',
+        desc: '拍完《千与千寻》竖崎路石阶夜景，走到老街口搭「965台湾好行」走高速一觉睡回台北西门/北门站（免回瑞芳换车）',
+        budget: '公车 NT$90（刷悠游卡）',
+        detail: '💡 避排队技巧：17:30–18:30是团客下山最高峰，在茶屋坐到19:15以后再去九份老街公车站刷悠游卡搭965（车上有USB充电），到捷运北门站下车走8分钟即回青旅！',
+        pay: { easycard: 1, cash: 1 },
+        gmap: '九份老街'
+      }
+    ]
+  },
+
+  // ────────────────────── DAY 6 ──────────────────────
+  {
+    id: 6,
+    label: 'D6 台北故宫·101',
+    date: '12月24日（周四·平安夜）· 捷运红线一线贯通：故宫 → 永康街 → 赤峰诚品 → 101圣诞灯海',
+    title: 'D6 台北故宫国宝 → 永康必比登 → 赤峰街甜品 & 101平安夜',
+    color: '#ff2d55',
+    routeNote: '🚇 全天零换乘！只坐青旅门口「捷运红线（淡水信义线）」从北往南串到底：士林转红30直进故宫正馆B1 → 东门站平价必比登金鸡园小笼包 → 中山站赤峰街甜品+诚品南西 → 晴天象山俯瞰101 / 雨天信义百货遮雨空桥拍平安夜灯海',
+    locations: [
+      {
+        name: '国立故宫博物院（红30直达正馆B1）', lat: 25.1024, lng: 121.5485,
+        type: 'spot', weather: 'both', time: '09:00',
+        desc: '9点开门第一批进馆避开团客！台北车站搭红线12分钟至士林站1号口，转【红30】公车直接开进正馆B1室内入口（下雨也不淋湿！）',
+        budget: '门票 NT$350',
+        detail: '🏛️ 看展顺序：一进馆直奔 3F 看肉形石、翠玉白菜、毛公鼎三大镇馆之宝（9:00–9:40几乎不用排长队），再慢慢往下看宋瓷、书画与珍玩厅。☀️若放晴出馆可顺逛旁边中式庭院「至善园」。',
+        pay: { card: 1, cash: 1, easycard: 1 },
+        xhsKeyword: '台北故宫博物院 攻略 路线',
+        gmap: '國立故宮博物院'
+      },
+      {
+        name: '好公道金鸡园（东门永康街 · 米其林必比登）', lat: 25.0327, lng: 121.5298,
+        type: 'food', weather: 'both', time: '13:00',
+        desc: '平价替代鼎泰丰！捷运东门站5号口步行3分钟，40年手工现包小笼包+虾仁烧卖+红豆松糕（周四正常营业，免服务费！）',
+        budget: 'NT$180–260',
+        detail: '✅ 低于NT$300吃必比登！二楼室内堂食区干净舒适，小笼包一笼8颗仅NT$160，再配一碗油豆腐细粉或一块重油酥饼/红豆松糕，全熟无内脏、单人零压力。\n（顺路加分：拐角可买半张50元的天津葱抓饼叮嘱全熟蛋，或90元的永康芋头大王热芋头汤/冰）。',
+        pay: { cash: 1 },
+        xhsKeyword: '台北 永康街 好公道金鸡园',
+        dianpingKeyword: '好公道金鸡园 永康街',
+        gmap: '好公道金雞園'
+      },
+      {
+        name: '中正纪念堂（自由广场）', lat: 25.0356, lng: 121.5197,
+        type: 'spot', weather: 'sunny', time: '14:30',
+        desc: '☀️ 晴天顺路散步：从永康街沿爱国东路散步12分钟（或红线坐1站），看蓝白琉璃瓦宏伟广场与两厅院飞檐',
+        budget: '免费',
+        detail: '逛完直接从捷运中正纪念堂站搭红线4站直达中山站喝下午茶。',
+        xhsKeyword: '台北 中正纪念堂 拍照',
+        gmap: '中正紀念堂'
+      },
+      {
+        name: '赤峰街文创巷弄 & 果昂甜品 illuminé（或货室甜品）', lat: 25.0542, lng: 121.5194,
+        type: 'drink', weather: 'both', time: '15:45',
+        desc: '捷运中山站出口步行3分钟 · 台北最好逛的独立选物街区 + 周四营业的手作北海道生乳水果蛋糕卷 / 文青刨冰甜汤',
+        budget: 'NT$140–220',
+        detail: '✅ 公休日已核验（避开周四公休的白水豆花）：\n• 果昂甜品（赤峰街43-1号，周四12:30–19:00开）：手作当季水果塔与生乳卷极惊艳；\n• 货室甜品（赤峰街71巷34号）：日式纯白小屋吃花生红豆汤圆或奶茶刨冰（NT$120–160）。',
+        pay: { cash: 1 },
+        xhs: XHS_NOTES.taipeiCafe,
+        xhsKeyword: '台北 赤峰街 果昂甜品 货室甜品',
+        dianpingKeyword: '果昂甜品 台北',
+        gmap: '果昂甜品+illuminé'
+      },
+      {
+        name: '诚品生活南西（不喝酒文艺基地 · 零绕路）', lat: 25.0523, lng: 121.5204,
+        type: 'spot', weather: 'both', time: '17:00',
+        desc: '就在捷运中山站1号口正上方！老戏院改建的5F挑高独立书店+台湾在地杂志选物，雨天更是绝佳避雨天堂',
+        budget: '免费入场',
+        detail: '比去松烟顺路10倍（不用多走18分钟路）！5楼书店保留了当年今日戏院的圆拱吊顶，挑本台版书坐一会儿超治愈，之后直接下楼搭红线直奔象山/101。',
+        pay: { card: 1, cash: 1, easycard: 1, alipay: 1 },
+        xhsKeyword: '台北 诚品生活南西 书店',
+        gmap: '誠品生活南西'
+      },
+      {
+        name: '象山亲山步道（六巨石俯瞰 101 夜景）', lat: 25.0274, lng: 121.5759,
+        type: 'spot', weather: 'sunny', time: '18:15',
+        desc: '☀️ 晴天免费百万夜景：捷运红线终点「象山站」2号口出，爬阶梯约20分钟即抵摄影台与六巨石，看平安夜101亮灯',
+        budget: '免费',
+        detail: '⚠️ 🌧️雨天绝对不爬象山（石阶湿滑且起雾）！下雨直接在前面一站「台北101/世贸站」下车走地下通道进商场空桥。',
+        xhsKeyword: '台北 象山 101夜景',
+        gmap: '象山六巨石'
+      },
+      {
+        name: '台北 101 & 信义商圈平安夜圣诞灯海（遮雨空桥连廊）', lat: 25.0339, lng: 121.5645,
+        type: 'spot', weather: 'both', time: '19:30',
+        desc: '平安夜仪式感拉满！☀️晴天逛香堤大道露天圣诞市集与街头音乐；🌧️雨天全程走101—微风南山—新光三越全有顶空中天桥拍灯海不湿鞋！',
+        budget: '逛灯海免费',
+        detail: '信义商圈拥有全台北最密集的圣诞树与灯饰走廊，连廊半空机位拍车流+圣诞灯海极出片；逛完搭板南线或红线15分钟直达台北车站青旅。',
+        pay: { card: 1, cash: 1, alipay: 1, easycard: 1 },
+        xhsKeyword: '台北 信义商圈 圣诞 平安夜',
+        gmap: '台北101'
+      },
+      {
+        name: '临江街夜市 · 御品元冰火汤圆 / 101 B1美食街', lat: 25.0306, lng: 121.5543,
+        type: 'food', weather: 'both', time: '20:30',
+        desc: '平价平安夜热食：☀️晴天顺路去信义安和站旁必比登「御品元桂花冰火汤圆」+ 梁记卤味；🌧️雨天直接在101 B1室内美食街吃热面点',
+        budget: 'NT$90–220',
+        detail: '御品元冰火汤圆（必比登，NT$90）：滚烫手工芝麻花生大汤圆铺在桂花柠檬清冰上，淋桂花酿冷热交融，甜品控必吃！雨天不想走出去就在101 B1美食广场室内解决（NT$180–250），完全不超预算。',
+        pay: { cash: 1 },
+        xhsKeyword: '台北 御品元冰火汤圆 临江街夜市',
+        dianpingKeyword: '御品元冰火汤圆',
+        gmap: '御品元冰火湯圓+台北總店'
+      }
+    ]
+  },
+
+  // ────────────────────── DAY 7 ──────────────────────
+  {
+    id: 7,
+    label: 'D7 台博馆·返港',
+    date: '12月25日（周五）· 青旅3分钟步行圈博物馆+必比登牛肉面 → 桃园T1返港',
+    title: 'D7 门口百年台博馆 & 3分钟必比登牛肉面 → 桃园T1返港',
+    color: '#30b0c7',
+    routeNote: '🧳 09:30退房行李存青旅 → 门口步行2分钟逛百年台博馆+恐龙金库（仅NT$30！） → 步行3分钟吃必比登刘山东清炖牛肉面（NT$160–200） → 西门町/微风北车买平价手信 → ⚠️14:00拿行李进机捷A1搭14:15直达车，14:51抵桃园T1办香港快运值机（17:40起飞）',
+    locations: [
+      {
+        name: '国立台湾博物馆（本馆 + 斜对面土银古生物馆）', lat: 25.0428, lng: 121.5150,
+        type: 'spot', weather: 'both', time: '09:40',
+        desc: '就在青旅馆前路尽头（步行仅2分钟/200米）！30台币刷悠游卡连逛两座百年国定古迹：希腊圆顶彩绘玻璃大厅 + 原银行神秘金库与巨型恐龙骨架',
+        budget: '两馆联票仅 NT$30！',
+        detail: '周五09:30开门，全室内恒温且离青旅仅200米，是全台湾性价比最高、最零误机风险的博物馆行程！',
+        pay: { easycard: 1, cash: 1, card: 1 },
+        xhsKeyword: '台北 国立台湾博物馆 土银展示馆 恐龙',
+        gmap: '國立臺灣博物館'
+      },
+      {
+        name: '刘山东牛肉面（米其林必比登 · 距青旅步行3分钟）', lat: 25.0462, lng: 121.5137,
+        type: 'food', weather: 'both', time: '11:30',
+        desc: '开封街一段14巷2号（青旅旁220米零绕路！）· 70年传奇老店必点「清炖台湾黄牛肉面」，汤头清甜配手工粗面+蒜苗豆豉',
+        budget: 'NT$160–200',
+        detail: '✅ 100%全熟厚切牛腩块、零内脏（不点牛杂即可），周五08:00–18:00营业！11:30赶在上班族午休前到几乎不用排队，一碗两百台币内吃米其林必比登。',
+        pay: { cash: 1 },
+        xhsKeyword: '台北 刘山东牛肉面 清炖',
+        dianpingKeyword: '刘山东牛肉面',
+        gmap: '劉山東牛肉麵'
+      },
+      {
+        name: '西门町 · 天天利卤肉饭（晴天顺逛备选）', lat: 25.0450, lng: 121.5073,
+        type: 'food', weather: 'sunny', time: '12:30',
+        desc: '☀️ 晴天胃口还有余量可步行10分钟逛西门町红楼/徒步区，吃一碗小份卤肉饭（仅NT$45–65）',
+        budget: 'NT$50–90',
+        detail: '⚠️ 安心点单口令：若加招牌荷包蛋，务必跟阿姨说「蛋要煎全熟」！',
+        pay: { cash: 1 },
+        xhsKeyword: '台北 西门町 天天利美食坊',
+        dianpingKeyword: '天天利美食坊',
+        gmap: '天天利美食坊'
+      },
+      {
+        name: '微风台北车站 1F/2F（一站式平价伴手礼城）', lat: 25.0478, lng: 121.5170,
+        type: 'spot', weather: 'both', time: '13:00',
+        desc: '就在青旅正对面台北车站大厅内（🌧️雨天全程地下连通不撑伞！）· 免跑远排长队，一站买齐裕珍馨奶油酥饼、糖村牛轧糖、快车肉干',
+        budget: '按需采购（单盒 NT$180–380）',
+        detail: '全部专柜可刷信用卡/支付宝/微信，买完直接走5分钟回青旅装进托运行李箱，不用手提大包小包挤地铁！',
+        pay: { card: 1, alipay: 1, cash: 1, easycard: 1 },
+        xhsKeyword: '台北车站 伴手礼 必买',
+        gmap: '微風台北車站'
+      },
+      {
+        name: '桃园机场捷运 A1 台北车站 → 桃园机场 T1（UO115 返港）', lat: 25.0487, lng: 121.5137,
+        type: 'transport', weather: 'both', time: '14:15',
+        desc: '14:00回青旅取行李 → 步行6分钟（雨天走站前地下街直通）进A1台北车站，搭14:15紫色直达车36分钟抵A12第一航厦！',
+        budget: '机捷 NT$150（刷悠游卡/信用卡感应进闸）',
+        detail: '⚠️ 关键提醒：香港快运（UO115，17:40台北桃园T1 → 19:45香港T1）不支持在A1台北车站市区预办托运！搭14:15直达车14:51抵达桃园T1柜台，留足2小时50分钟托运安检最稳妥。',
+        pay: { easycard: 1, card: 1, cash: 1 },
+        gmap: '桃園機場捷運+A1台北車站'
+      }
+    ]
+  }
+];
+
+// ╔══════════════════════════════════════════════════════════════╗
+// ║  OVERVIEW CONTENT                                            ║
+// ╚══════════════════════════════════════════════════════════════╝
+
+function overviewContent() {
+  return `
+<div class="hero">
+  <h1>台湾纵贯 7日6晚 Solo Trip</h1>
+  <p class="subtitle">2026.12.19 – 12.25 · 高雄 → 台南 → 台北（含十分·九份）</p>
+  <div class="hero-tags">
+    <span class="hero-tag">☀️/🌧️ 晴雨双轨一键切换</span>
+    <span class="hero-tag">💰 平价顺路（单店≤NT$420）</span>
+    <span class="hero-tag">🚫 零内脏 · 零生食 · 零酒吧</span>
+  </div>
+</div>
+<div class="info-grid">
+  <div class="info-card"><div class="label">已订三城住宿</div><div class="value">高雄 H. Fun (1晚)<br>台南 Flow stay (2晚)<br>台北 Just Live (3晚)</div></div>
+  <div class="info-card"><div class="label">往返航班（香港快运）</div><div class="value">去 12/19 UO134 20:15抵高雄<br>回 12/25 UO115 17:40桃园T1飞</div></div>
+  <div class="info-card"><div class="label">跨城与市内交通</div><div class="value">悠游卡 EasyCard 一卡通行<br>+ 12/22 台铁 EMU3000 对号座</div></div>
+  <div class="info-card"><div class="label">餐饮门票日均参考</div><div class="value">单餐小吃 NT$50–280<br>茶屋/药膳上限 ≤NT$420</div></div>
+</div>
+<div class="section-head">7天行程速览（点击进入每日时间轴与晴雨切换）</div>
+<div class="day-list">${DAYS.slice(1).map(d=>`<div class="card" onclick="go(${d.id})"><div class="name"><span class="dot" style="background:${d.color}"></span>${d.label} · ${d.title.replace(/^D\d\s*/,'')}</div><div class="desc">${d.date}</div></div>`).join('')}</div>
+<div class="section-head">独旅四大防坑备忘</div>
+<div class="pay-summary">
+  <h4>1. 零生食 · 零内脏点单口令</h4>
+  <div>• 高雄<span class="ok-text">老江吐司</span>、台南<span class="ok-text">矮仔成鸭蛋</span>、台北<span class="ok-text">天天利卤肉饭</span>默认配流心蛋，点单顺口说一句：<span class="warn">「蛋要全熟」</span>。<br>• 牛肉面店只点纯<span class="ok-text">牛肉拌面/清炖牛肉面</span>（全熟牛腱/牛腩），不点牛杂；夜市卤味挑豆干、甜不辣、百页豆腐、鸡翅。</div>
+</div>
+<div class="pay-summary">
+  <h4>2. 现金 · 悠游卡 · 预订关键项</h4>
+  <div>• <span class="warn">台币现金刚需</span>：台南小吃、各大夜市、十分天灯（NT$200）、九份芋圆基本只收现金。<br>• <span class="ok-text">提前28天抢票</span>：12/22「台南→台北」在「台铁e訂通」App 认准 <b>EMU3000 新自强号 / 普悠玛</b>（约3h20m，刷手机QR码进站）。<br>• <span class="warn">返程注意</span>：香港快运不支持在A1台北车站市区托运，12/25 务必 14:15 搭机捷直达桃园T1。</div>
+</div>
+<div class="pay-summary">
+  <h4>3. D5 / D6 晴雨动态互换机制</h4>
+  <div>• 12/22 入住台北当晚看次日瑞芳天气：<b>12/23 与 12/24 哪天降雨少，哪天去十分+九份</b>；进入每日页面顶部可一键切换 <b>「☀️ 晴天路线 / 🌧️ 雨天路线」</b>。</div>
+</div>
+<div class="section-head">地图图例</div>
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--tint-red)"></div>平价美食</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--tint-purple)"></div>老宅咖啡/甜品/茶屋</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--tint-blue)"></div>博物馆/景点</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--tint-orange)"></div>已订住宿</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--text-tertiary)"></div>台铁/机场交通</div>
+</div>`;
+}
+
+// ╔══════════════════════════════════════════════════════════════╗
+// ║  INTERACTIVE MAP & WEATHER FILTER ENGINE                     ║
+// ╚══════════════════════════════════════════════════════════════╝
+
+let weatherMode = 'all'; // 'all' | 'sunny' | 'rainy'
+
+function matchWeather(loc) {
+  if (weatherMode === 'all') return true;
+  const w = loc.weather || 'both';
+  return w === 'both' || w === weatherMode;
+}
+
+const map = L.map('map', { center: [23.8, 120.9], zoom: 7, zoomControl: false, attributionControl: true });
+L.control.zoom({ position: 'topright' }).addTo(map);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+  maxZoom: 19,
+  attribution: '&copy; OpenStreetMap &copy; CARTO'
+}).addTo(map);
+
+/* ── Geolocation ── */
+const LocateControl = L.Control.extend({
+  options: { position: 'bottomright' },
+  onAdd() {
+    const btn = L.DomUtil.create('button', 'locate-btn');
+    btn.innerHTML = '📍';
+    btn.title = '我的位置';
+    L.DomEvent.disableClickPropagation(btn);
+    btn.addEventListener('click', () => {
+      btn.classList.add('active');
+      map.locate({ setView: true, maxZoom: 15 });
+    });
+    this._btn = btn;
+    return btn;
+  }
+});
+new LocateControl().addTo(map);
+let locMarker, locCircle;
+map.on('locationfound', e => {
+  const r = e.accuracy / 2;
+  if (locMarker) { locMarker.setLatLng(e.latlng); locCircle.setLatLng(e.latlng).setRadius(r); }
+  else {
+    locMarker = L.marker(e.latlng, {
+      icon: L.divIcon({ className:'', html:'<div style="width:14px;height:14px;border-radius:50%;background:#007aff;border:2.5px solid #fff;box-shadow:0 0 6px rgba(0,122,255,.5)"></div><div class="loc-pulse" style="position:absolute;top:0;left:0"></div>', iconSize:[14,14], iconAnchor:[7,7] }),
+      zIndexOffset: 2000
+    }).addTo(map);
+    locCircle = L.circle(e.latlng, { radius: r, color: '#007aff', fillColor: '#007aff', fillOpacity: .08, weight: 1 }).addTo(map);
+  }
+});
+map.on('locationerror', () => {});
+
+function icon(color, emoji) {
+  return L.divIcon({
+    className: '',
+    html: `<div style="width:28px;height:28px;border-radius:50%;background:${color};border:2.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.18)">${emoji||''}</div>`,
+    iconSize: [28,28], iconAnchor: [14,14], popupAnchor: [0,-16]
+  });
+}
+
+let markers = [], polylines = [], hotelMarkers = [];
+const emojis = { food:'🍽️', spot:'📍', hotel:'🏨', transport:'🚃', drink:'☕' };
+const typeColor = { food:'#ff3b30', spot:'#007aff', hotel:'#ff9500', transport:'#8e8e93', drink:'#af52de' };
+
+function clearMap() {
+  markers.forEach(m=>map.removeLayer(m));
+  polylines.forEach(p=>map.removeLayer(p));
+  hotelMarkers.forEach(h=>map.removeLayer(h));
+  markers=[]; polylines=[]; hotelMarkers=[];
+}
+
+function showDay(idx) {
+  clearMap();
+  if (idx === 0) {
+    const pts = [];
+    HOTELS.forEach(h => {
+      const hm = L.marker([h.lat, h.lng], { icon: icon('#ff9500','🏨'), zIndexOffset: 1000 })
+        .addTo(map).bindPopup(`<b>${h.name}</b><br><span style="color:#6e6e73">${h.addr}</span>`);
+      hotelMarkers.push(hm);
+      pts.push([h.lat, h.lng]);
+    });
+    DAYS.slice(1).forEach(d => {
+      d.locations.forEach(l => {
+        if(!l.lat) return;
+        pts.push([l.lat, l.lng]);
+        const m = L.circleMarker([l.lat,l.lng], { radius:4.5, fillColor:d.color, color:'#fff', weight:1.5, fillOpacity:.9 })
+          .addTo(map).bindPopup(`<b>${l.name}</b><br><span style="color:#6e6e73">${d.label} · ${l.time}</span>`);
+        markers.push(m);
+      });
+    });
+    if(pts.length) map.fitBounds(pts, {padding:[32,32]});
+    return;
+  }
+  const day = DAYS.find(d=>d.id===idx);
+  if(!day) return;
+  const coords = [];
+  day.locations.filter(matchWeather).forEach(l => {
+    if(!l.lat) return;
+    const pinColor = typeColor[l.type] || day.color;
+    const m = L.marker([l.lat,l.lng], { icon: icon(pinColor, emojis[l.type]||'📌') }).addTo(map);
+    const gmapQ = encodeURIComponent(l.gmap || (l.name + ' 台灣'));
+    const safeName = l.name.replace(/'/g,"\\'");
+    m.bindPopup(`<b>${l.name}</b>${l.time!=='—'?'<br><span style="color:#6e6e73">'+l.time+'</span>':''}<br>${l.desc}${l.budget?'<br><span style="color:#c96f00;font-weight:600">'+l.budget+'</span>':''}<br><a href="#" onclick="event.preventDefault();openAS('${safeName}',${l.lat},${l.lng},'${gmapQ}')">📍 一键导航</a>`);
+    markers.push(m);
+    if(l.time!=='—') coords.push([l.lat,l.lng]);
+  });
+  if(coords.length>1) {
+    const pl = L.polyline(coords, { color:day.color, weight:3, opacity:.55, dashArray:'6,5' }).addTo(map);
+    polylines.push(pl);
+  }
+  if(coords.length) map.fitBounds(coords, { padding:[42,42], maxZoom:15 });
+}
+
+// ══════════ RENDER HELPERS ══════════
+function payChips(pay) {
+  if(!pay) return '';
+  let h = '<div class="pays">';
+  const m = { cash:'💴 台币现金', easycard:'💳 悠游卡', card:'💳 信用卡', linepay:'LINE Pay', alipay:'支付宝' };
+  for(const [k,label] of Object.entries(m)) {
+    if(pay[k]!==undefined) {
+      const c = pay[k]===1?'ok':pay[k]===0.5?'idk':'no';
+      h += `<span class="pay ${c}">${label}</span>`;
+    }
+  }
+  return h+'</div>';
+}
+
+const UA = (navigator.userAgent || '').toLowerCase();
+const IS_MOBILE = /android|iphone|ipad|ipod/.test(UA);
+const IN_APP_WEBVIEW = /micromessenger|xhs|xhsdiscover|discover\/|tiktok|aweme|weibo|qq\/|qqbrowser|alipayclient|dingtalk|lark|feishu|ucbrowser|baiduboxapp|toutiao|newsarticle/.test(UA);
+
+function xhsKeyword(loc) {
+  if(loc.xhsKeyword) return loc.xhsKeyword.trim();
+  return (loc.name||'').replace(/（.*?）/g,'').replace(/\(.*?\)/g,'').replace(/&/g,' ').trim();
+}
+function xhsAppUrl(loc) { return `xhsdiscover://search/result?keyword=${encodeURIComponent(xhsKeyword(loc))}&target_search=notes&source=deeplink`; }
+function xhsWebUrl(loc) { return `https://www.xiaohongshu.com/search_result?keyword=${encodeURIComponent(xhsKeyword(loc))}&source=web_explore_feed`; }
+
+function dpKeyword(loc) {
+  if(loc.dianpingKeyword) return loc.dianpingKeyword.trim();
+  return (loc.name||'').replace(/（.*?）/g,'').replace(/\(.*?\)/g,'').split('&')[0].trim();
+}
+function dpAppUrl(loc) { return `dianping://searchshoplist?keyword=${encodeURIComponent(dpKeyword(loc))}`; }
+function dpWebUrl(loc) { return `https://www.dianping.com/search/keyword/0/0_${encodeURIComponent(dpKeyword(loc))}`; }
+
+window._extLocs = {};
+DAYS.forEach(d => d.locations.forEach(l => { window._extLocs[`${d.id}::${l.name}`] = l; }));
+
+function openExt(key, kind) {
+  const loc = window._extLocs[key]; if(!loc) return false;
+  // 手机原生浏览器直接拉起 App，电脑端或内置 WebView 打开网页版不卡死
+  if (!IS_MOBILE || IN_APP_WEBVIEW) {
+    const url = kind === 'dp' ? dpWebUrl(loc) : xhsWebUrl(loc);
+    window.open(url, '_blank');
+  } else {
+    window.location.href = kind === 'dp' ? dpAppUrl(loc) : xhsAppUrl(loc);
+  }
+  return false;
+}
+
+function weatherBadge(w) {
+  if (w === 'sunny') return '<span class="w-tag sunny">☀️ 晴天主线</span>';
+  if (w === 'rainy') return '<span class="w-tag rainy">🌧️ 雨天切换</span>';
+  return '<span class="w-tag both">🌤️ 晴雨通用</span>';
+}
+
+function locCard(loc, dayIdx, seq) {
+  const dot = loc.type || 'spot';
+  const badgeMap = {
+    food: '<span class="badge food">平价餐食</span>',
+    drink: '<span class="badge drink">咖啡·茶甜</span>',
+    spot: '<span class="badge spot">景点·展馆</span>',
+    hotel: '<span class="badge hotel">住宿</span>',
+    transport: '<span class="badge transport">交通</span>'
+  };
+  const bdg = badgeMap[dot] || '';
+  const uid = `d${dayIdx}-s${seq}`;
+  const locKey = `${dayIdx}::${loc.name}`.replace(/'/g,"\\'");
+  const safeName = loc.name.replace(/'/g,"\\'");
+  const gmapQ = encodeURIComponent(loc.gmap || (loc.name + ' 台灣'));
+
+  let lnk = `<button class="btn nav" onclick="openAS('${safeName}',${loc.lat},${loc.lng},'${gmapQ}')">📍 导航</button>`;
+  if(loc.xhs || loc.xhsKeyword) {
+    const label = (IS_MOBILE && !IN_APP_WEBVIEW) ? '📕 小红书 App' : '📕 小红书搜店';
+    lnk += `<a href="#" onclick="event.preventDefault();openExt('${locKey}','xhs')" class="btn xhs">${label}</a>`;
+  }
+  if(loc.xhs) {
+    lnk += `<a href="${loc.xhs}" target="_blank" rel="noopener" class="btn note">📄 实测笔记</a>`;
+  }
+  if(loc.dianpingKeyword || loc.type==='food' || loc.type==='drink') {
+    const dpLabel = (IS_MOBILE && !IN_APP_WEBVIEW) ? '🍜 大众点评 App' : '🍜 大众点评';
+    lnk += `<a href="#" onclick="event.preventDefault();openExt('${locKey}','dp')" class="btn dp">${dpLabel}</a>`;
+  }
+  if(loc.reserve) {
+    lnk += `<a href="${loc.reserve}" target="_blank" rel="noopener" class="btn rsv">🎫 官方订票</a>`;
+  }
+
+  return `<div class="tl-item"><div class="tl-dot ${dot}"></div><div class="card" onclick="if(!event.target.closest('.btn,.links'))toggle('${uid}')"><div class="card-top"><div class="time">${loc.time}</div>${weatherBadge(loc.weather)}</div><div class="name">${bdg} ${loc.name}</div><div class="desc">${loc.desc}</div>${loc.budget?'<div class="budget">💰 '+loc.budget+'</div>':''}${payChips(loc.pay)}<div class="links">${lnk}</div>${loc.detail?'<div class="details" id="'+uid+'">'+loc.detail.replace(/\n/g,'<br>')+'</div>':''}</div></div>`;
+}
+
+function setWeather(mode) {
+  weatherMode = mode;
+  go(cur, true);
+}
+
+function renderDay(idx) {
+  const d = DAYS.find(x=>x.id===idx); if(!d) return '';
+  const list = d.locations.filter(matchWeather);
+  let h = `<div class="day-head"><h2>${d.title}</h2><p>${d.date}</p></div>`;
+  h += `<div class="weather-bar">
+    <button class="w-btn ${weatherMode==='all'?'active':''}" onclick="setWeather('all')">📋 全部显示</button>
+    <button class="w-btn ${weatherMode==='sunny'?'active':''}" onclick="setWeather('sunny')">☀️ 晴天路线</button>
+    <button class="w-btn ${weatherMode==='rainy'?'active':''}" onclick="setWeather('rainy')">🌧️ 雨天路线</button>
+  </div>`;
+  if (d.routeNote) {
+    h += `<div class="route-bar"><strong>顺路动线：</strong>${d.routeNote}</div>`;
+  }
+  h += `<div class="section-head">时间轴（点击卡片可折叠详情，共 ${list.length} 站）</div><div class="timeline">`;
+  list.forEach((l, i) => { h += locCard(l, idx, i); });
+  h += '</div>';
+  return h;
+}
+
+// ══════════ TAB NAVIGATION ══════════
+let cur = 0;
+const tabsEl = document.getElementById('tabs');
+const contentEl = document.getElementById('content');
+
+DAYS.forEach(d => {
+  const btn = document.createElement('button');
+  btn.className = 'tab' + (d.id===0?' active':'');
+  btn.dataset.day = d.id;
+  btn.textContent = d.label;
+  tabsEl.appendChild(btn);
+});
+
+function go(idx, keepScroll) {
+  cur = idx;
+  tabsEl.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', +t.dataset.day===idx));
+  contentEl.innerHTML = idx===0 ? overviewContent() : renderDay(idx);
+  showDay(idx);
+  if (!keepScroll) window.scrollTo({top:0, behavior:'smooth'});
+  const tab = tabsEl.querySelector(`[data-day="${idx}"]`);
+  if(tab) tab.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+}
+
+function toggle(id) { const el=document.getElementById(id); if(el) el.classList.toggle('closed'); }
+
+tabsEl.addEventListener('click', e => { const t=e.target.closest('.tab'); if(t) go(+t.dataset.day); });
+
+go(0);
+
+/* ── Action Sheet for Navigation ── */
+const asOverlay = document.createElement('div');
+asOverlay.className = 'as-overlay';
+asOverlay.innerHTML = `<div class="as-sheet">
+  <div class="as-group" id="as-opts"></div>
+  <div class="as-group"><button class="as-item as-cancel" onclick="closeAS()">取消</button></div>
+</div>`;
+document.body.appendChild(asOverlay);
+asOverlay.addEventListener('click', e => { if (e.target === asOverlay) closeAS(); });
+
+const IS_IOS = /ipad|iphone|ipod/.test(UA);
+function amapAppUrl(name, lat, lng) {
+  const scheme = IS_IOS ? 'iosamap' : 'androidamap';
+  return `${scheme}://viewMap?sourceApplication=trip&poiname=${encodeURIComponent(name)}&lat=${lat}&lon=${lng}&dev=0`;
+}
+function amapWebUrl(name, lat, lng) {
+  return `https://uri.amap.com/marker?position=${lng},${lat}&name=${encodeURIComponent(name)}&src=trip&coordinate=wgs84&callnative=1`;
+}
+function openAmap(name, lat, lng) {
+  if (!IS_MOBILE || IN_APP_WEBVIEW) { window.open(amapWebUrl(name, lat, lng), '_blank'); return; }
+  window.location.href = amapAppUrl(name, lat, lng);
+}
+
+function openAS(name, lat, lng, gmapEnc) {
+  const q = gmapEnc || encodeURIComponent(name + ' 台灣');
+  const encName = encodeURIComponent(name);
+  const safeName = name.replace(/'/g,"\\'");
+  const appleUrl = (!IS_MOBILE || IN_APP_WEBVIEW)
+    ? `https://maps.apple.com/?q=${lat},${lng}&ll=${lat},${lng}&name=${encName}`
+    : `maps://maps.apple.com/?q=${lat},${lng}&name=${encName}`;
+  const googleUrl = `https://www.google.com/maps/search/?api=1&query=${q}`;
+  document.getElementById('as-opts').innerHTML =
+    `<button class="as-item" onclick="window.open('${googleUrl}','_blank');closeAS()">🗺️ Google Maps（台湾最准推荐）</button>` +
+    `<button class="as-item" onclick="window.open('${appleUrl}','_blank');closeAS()">🍎 Apple Maps</button>` +
+    `<button class="as-item" onclick="openAmap('${safeName}',${lat},${lng});closeAS()">🧭 高德地图</button>`;
+  asOverlay.classList.add('show');
+}
+function closeAS() { asOverlay.classList.remove('show'); }
+</script>
+</body>
+</html>
