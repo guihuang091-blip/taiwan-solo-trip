@@ -55,8 +55,37 @@ body {
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-/* ── Map ── */
-#map { width: 100%; height: 39vh; min-height: 265px; position: sticky; top: 0; z-index: 100; background: #e8eef4; }
+/* ── Full-screen On-demand Map Overlay ── */
+.map-overlay {
+  position: fixed; inset: 0; z-index: 500;
+  background: #e8eef4;
+  display: flex; flex-direction: column;
+  opacity: 0; pointer-events: none;
+  transform: translateY(18px);
+  transition: opacity .22s ease, transform .26s cubic-bezier(.22,1,.36,1);
+}
+.map-overlay.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.map-topbar {
+  position: absolute; top: calc(12px + var(--safe-top)); left: 12px; right: 12px;
+  z-index: 1000; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 10px 9px 14px; border-radius: 14px;
+  background: rgba(255,255,255,.9); -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+  box-shadow: var(--shadow-md); border: .5px solid var(--separator);
+}
+.map-topbar-title {
+  font-size: 14px; font-weight: 700; color: var(--text-primary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.map-close-btn {
+  flex-shrink: 0; border: none; border-radius: 99px;
+  padding: 6px 13px; background: var(--accent); color: #fff;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.map-close-btn:active { filter: brightness(.92); }
+.map-overlay .leaflet-top.leaflet-right { top: calc(64px + var(--safe-top)); }
+#map { width: 100%; height: 100%; flex: 1; position: relative; background: #e8eef4; }
 .leaflet-tile-pane { filter: saturate(0.88) contrast(0.97) brightness(1.02); }
 .locate-btn {
   width: 36px; height: 36px; border-radius: 8px;
@@ -76,11 +105,27 @@ a:hover { text-decoration: underline; }
   animation: loc-pulse 1.6s ease-out infinite;
 }
 
+/* ── Floating Map Button ── */
+.map-fab {
+  position: fixed; right: 16px; bottom: calc(20px + var(--safe-bottom)); z-index: 300;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 11px 17px; border-radius: 980px; border: none;
+  background: rgba(29,29,31,.9); color: #fff;
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0,0,0,.22);
+  transition: transform .18s ease, opacity .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.map-fab:active { transform: scale(.94); }
+.map-fab.hidden { opacity: 0; pointer-events: none; transform: scale(.9); }
+
 /* ── Tabs ── */
 .tabs {
-  display: flex; gap: 6px; padding: 11px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-  background: rgba(255,255,255,.86); -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px); position: sticky; top: 39vh; z-index: 99;
+  display: flex; gap: 6px; padding: calc(11px + var(--safe-top)) 16px 11px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  background: rgba(255,255,255,.88); -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px); position: sticky; top: 0; z-index: 99;
   border-bottom: .5px solid var(--separator); scrollbar-width: none;
 }
 .tabs::-webkit-scrollbar { display: none; }
@@ -94,7 +139,7 @@ a:hover { text-decoration: underline; }
 .tab.active { background: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(0,113,227,.28); }
 
 /* ── Main content ── */
-.content { max-width: 680px; margin: 0 auto; padding: 14px 16px calc(36px + var(--safe-bottom)); }
+.content { max-width: 680px; margin: 0 auto; padding: 14px 16px calc(86px + var(--safe-bottom)); }
 
 /* ── Weather Segmented Control ── */
 .weather-bar {
@@ -399,9 +444,16 @@ a:hover { text-decoration: underline; }
 </head>
 <body>
 
-<div id="map"></div>
 <div class="tabs" id="tabs"></div>
 <div class="content" id="content"><div class="loading-box">正在加载行程数据...</div></div>
+<button class="map-fab" id="map-fab" onclick="openMap()">🗺️ 查看地图</button>
+<div class="map-overlay" id="map-overlay">
+  <div class="map-topbar">
+    <div class="map-topbar-title" id="map-topbar-title">🗺️ 行程地图</div>
+    <button class="map-close-btn" onclick="closeMap()">✕ 返回行程</button>
+  </div>
+  <div id="map"></div>
+</div>
 <div class="toast" id="toast"></div>
 <input type="file" id="import-file" accept=".json,application/json" style="display:none" />
 
@@ -859,11 +911,53 @@ function renderTabs() {
   });
 }
 
+let isMapOpen = false;
+const mapOverlayEl = document.getElementById('map-overlay');
+const mapFabEl = document.getElementById('map-fab');
+const mapTitleEl = document.getElementById('map-topbar-title');
+
+function updateMapHeader() {
+  if (!APP_DATA) return;
+  if (cur === 0) {
+    mapTitleEl.textContent = '🗺️ 全岛路线总览';
+    return;
+  }
+  const d = (APP_DATA.days || []).find(x => x.id === cur);
+  const wLabel = weatherMode === 'sunny' ? '☀️ 晴天路线' : weatherMode === 'rainy' ? '🌧️ 雨天路线' : '全部站点';
+  mapTitleEl.textContent = d ? `🗺️ ${d.label} · ${wLabel}` : '🗺️ 行程地图';
+}
+
+function openMap() {
+  isMapOpen = true;
+  updateMapHeader();
+  mapOverlayEl.classList.add('open');
+  mapFabEl.classList.add('hidden');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => {
+    map.invalidateSize();
+    showDay(cur);
+  }, 60);
+}
+
+function closeMap() {
+  isMapOpen = false;
+  mapOverlayEl.classList.remove('open');
+  mapFabEl.classList.remove('hidden');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && isMapOpen) closeMap();
+});
+
 function go(idx, keepScroll) {
   cur = idx;
   tabsEl.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', +t.dataset.day === idx));
   contentEl.innerHTML = idx === 0 ? overviewContent() : renderDay(idx);
-  showDay(idx);
+  if (isMapOpen) {
+    updateMapHeader();
+    showDay(idx);
+  }
   if (!keepScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
   const tab = tabsEl.querySelector(`[data-day="${idx}"]`);
   if (tab) tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
