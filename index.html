@@ -7,8 +7,8 @@
 <meta name="description" content="2026.12.19–12.25 高雄·台南·台北·九份十分 晴雨双轨平价顺路独旅行程地图（无内脏·无生食·老宅咖啡茶屋版）">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'" />
+<script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';document.head.appendChild(s);"></script>
 <style>
 /* ═══════════════════════════════════════════
    Apple Frosted-Glass Design System
@@ -457,6 +457,7 @@ a:hover { text-decoration: underline; }
 <div class="toast" id="toast"></div>
 <input type="file" id="import-file" accept=".json,application/json" style="display:none" />
 
+<script id="embedded-data">window.__EMBEDDED_DATA__={"version":1,"tripMemo":"","hotels":[{"name":"H. Fun Hotel 高芳大旅社（高雄 12/19）","lat":22.6042,"lng":120.3253,"addr":"高雄市前镇区瑞和街272号"},{"name":"艸祭Book inn旅舍（台南 12/20–22）","lat":22.9896,"lng":120.2043,"addr":"台南市中西区南门路71号"},{"name":"Just Live Hostel 享住青旅（台北 12/22–25）","lat":25.0457,"lng":121.5152,"addr":"台北市中正区馆前路8号B1"}],"xhsNoteQueries":{"tainanSolo":"台南 solotrip 美食合集 无名米糕 阿美古早味蛋糕","jiufenCafe":"新北九份 藏在山上的海景咖啡厅 hima cafe","taipeiCafe":"在台北 如果要去咖啡店 Alchemist Simple Kaffa"},"days":[{"id":0,"label":"总览","color":"#0071e3","locations":[]},{"id":1,"label":"D1 深圳→高雄","date":"12月19日（周六）· 深圳坪洲 → 深圳湾口岸 → 香港机场T1/T2 → 高雄落地","title":"D1 深圳赴港登机 → 高雄落地轻安置 & 经典宵夜","color":"#ff9500","routeNote":"🚕 12:00坪洲打车出发（40分钟） → 12:40深圳湾过关 → 13:30跨境巴士（1.5h） → 15:00抵香港机场 → ①先去T1 5F A区A16柜台领KKday电话卡 → ②走连廊去T2 U柜台值机（15:50开柜/17:35截载） → ③安检出境正前方下L1搭APM捷运往T1登机（18:50飞） → 20:15抵高雄","locations":[{"name":"深圳坪洲出发（12:00 打车 → 深圳湾口岸）","lat":22.5673,"lng":113.8693,"type":"transport","weather":"both","time":"12:00","desc":"12:00 准时打车出发（车程约40分钟）→ 12:40 抵达深圳湾口岸开始过关","budget":"打车约 ¥55–75","detail":"🎒【出门前必核对 5 件铁律】\n1. 护照原件 + 彩色打印纸质「台湾入台证」（必须彩打！）\n2. 手机存好 UO134/UO115 行程单 + KKday 电话卡领取凭证二维码\n3. 港澳通行证随身备查；带一根取卡针\n4. 佳能R50相机 + 备用锂电池 + 充电宝（≤100Wh）一律随身带，严禁托运！随身所有包袋合并 ≤7kg\n5. ⚠️ 绝对不要带猪肉脯/肉干/含肉方便面下飞机入境台湾（违者重罚NT$20万）！","pay":{"alipay":1,"cash":1},"gmap":"深圳坪洲地鐵站","id":"d1-sz"},{"name":"深圳湾口岸过关 → 跨境巴士赴香港机场","lat":22.5038,"lng":113.9447,"type":"transport","weather":"both","time":"12:40","desc":"12:40–13:30 一地两检过关+候车 → 13:30 搭跨境直通巴士（约1.5小时）→ 15:00 抵达香港国际机场","budget":"直通巴士约 ¥150","detail":"💡 12:00 出发留足了 1.5 小时跨境巴士与周六过关缓冲，15:00 抵达香港机场刚刚好衔接领卡与 15:50 值机开柜，全程零焦虑！","pay":{"alipay":1,"cash":1},"gmap":"深圳灣口岸","id":"d1-szw"},{"name":"香港机场动线①：T1 5楼 A区 A16 柜台领 KKday 电话卡","lat":22.3152,"lng":113.9362,"type":"transport","weather":"both","time":"15:00","desc":"⚠️ 必须先领卡再进安检！前往「一号客运大楼 T1 · 5楼入境大堂（L5接机大堂）A区 A16柜台」（营业07:00–23:00）","detail":"🧭【机场完整防迷路动线】\n① 下跨境巴士后，先认准「一号客运大楼 T1 · 抵港/接机大堂（L5）」进入，找到 A区 A16柜台，出示 KKday 凭证领台湾 SIM 卡（顺便确认有无附赠取卡针；先收好，落地高雄再换卡）。\n② 领完卡后，按头顶「二号客运大楼 T2 / 离境」指示牌，穿过中央机场快线连廊步行约 5–8 分钟进入 T2 离境大堂（可在美食广场先吃点简餐垫肚子）。","pay":{"alipay":1,"card":1,"cash":1},"gmap":"香港國際機場一號客運大樓","id":"d1-hkg-sim"},{"name":"香港机场动线②：T2 U柜台值机 → 安检 → 下L1搭APM往T1登机","lat":22.3156,"lng":113.9367,"type":"transport","weather":"both","time":"15:50","desc":"15:50（起飞前3小时）在「T2 离境大堂 U行段」第一批办 UO134 值机托运！⚠️ 17:35 严格截载、18:20 关闭登机口","detail":"🧭【值机到登机四步走】\n1. 15:50–16:30：在 T2 离境大堂 U 柜台出示护照 + 彩打入台证办理值机与托运（随身总重 ≤7kg，接近7kg可把 R50 挂脖子上）。\n2. 16:30–17:10：进 T2 离境禁区过安检（取出相机/充电宝/≤100ml透明液袋）+ 刷护照出香港境。\n3. 17:10–17:30：一走出香港出境闸机，正前方按「旅客捷运系统 / 登机闸口」指示搭扶梯下到地下一层（L1站台），乘单向直达 APM 无人驾驶捷运 2–5 分钟前往 T1 登机口区域。\n4. 17:30–18:20：T1 禁区接免费饮用水、洗手间、逛免税店，18:20 前抵达登机口（18:50 准时起飞）！","pay":{"alipay":1,"card":1,"cash":1},"gmap":"香港國際機場二號客運大樓","id":"d1-hkg-t2"},{"name":"高雄国际机场（UO134 落地 · 取现/悠游卡/上网攻略）","lat":22.5771,"lng":120.35,"type":"transport","weather":"both","time":"20:15","desc":"18:50 香港T2起飞 → 20:15 落地高雄国际航站楼（⚠️机场电信柜台20:00已打烊！）","detail":"🚨【1. 电话卡/上网（务必起飞前搞定！）】\n高雄小港机场1F中华电信/台湾大哥大柜台每日 20:00 关门，你 20:15 落地出关绝对赶不上！\n• 支持 eSIM 手机：起飞前在 Klook/携程 买 7 天台湾 eSIM（选中华电信线路），扫码即用。\n• 无 eSIM 国行手机：直接开运营商台湾漫游包（支付宝搜「境外上网」约¥15-20/天），或在出发地香港机场买好台湾7日卡。\n\n💴【2. ATM 取台币（24小时开放）】\n出关后往「国际航厦 1F 入境大厅西侧」找台湾银行等带银联/Visa标志 ATM 直接取台币（建议先取 NT$6,000–8,000 现金，台南小吃/夜市/十分天灯刚需）。\n\n💳【3. 买悠游卡 EasyCard（1F 7-11 或 B1 捷运站）】\n1F 客运联办台 19:30 已关门，直接去：\n• 1F 入境大厅「7-ELEVEN 高航门市」买空卡（NT$100）+ 用刚取的现金充值 NT$500；\n• 或走「6号出口」电梯下 B1 高雄捷运 R4 站（营业至24:00）服务台/售卡机购买充值。\n\n🚕【4. 去酒店】\n夜晚带行李建议直接打车约12分钟到 H. Fun Hotel（约NT$180–220）；或搭捷运红线2站至凯旋站换轻轨2站至篱仔内站。","pay":{"cash":1,"easycard":1,"card":1},"gmap":"高雄國際機場","id":"d1-1"},{"name":"H. Fun Hotel（高芳大旅社）","lat":22.6042,"lng":120.3253,"type":"hotel","weather":"both","time":"21:15","desc":"前镇区瑞和街272号2-3楼 · 轻轨「篱仔内站 C1」步行2分钟","detail":"已订 1 晚（次日 11:00 退房）。周边瑞隆路本身就是在地生活圈，便利店齐全。","gmap":"高雄市前鎮區瑞和街272號","id":"d1-2"},{"name":"捷运美丽岛站 · 光之穹顶","lat":22.6314,"lng":120.302,"type":"spot","weather":"both","time":"21:50","desc":"站内地下B1玻璃艺术穹顶（晴雨均不淋雨），1号口出站即达宵夜","budget":"免费（站内）","detail":"世界最美地铁站之一，位于地下穿堂层，即使下雨也不受影响。看完从 1 号出口步行 3 分钟即到老江总店。","xhsKeyword":"高雄 美丽岛 光之穹顶","gmap":"捷運美麗島站","id":"d1-3"},{"name":"老江红茶牛奶（南台总店）","lat":22.6326,"lng":120.3005,"type":"food","weather":"both","time":"22:10","desc":"24小时营业70年老店 · 炭焙红茶牛奶 + 现烤火腿蛋吐司（室内冷气座）","budget":"NT$105–120","detail":"⚠️ 安心点单口令：默认煎蛋为流心半熟蛋，点单请直接跟店员说「火腿蛋吐司，蛋要全熟」！\n招牌红茶牛奶带独特冰镇炭焙茶香，配烤到微焦的吐司，单人零排队。","pay":{"cash":1,"linepay":0.5},"xhsKeyword":"高雄 老江红茶牛奶 总店","dianpingKeyword":"老江红茶牛奶 南台路","gmap":"老江紅茶牛奶+南台總店","id":"d1-4"},{"name":"六合观光夜市（顺逛郑老牌木瓜牛奶）","lat":22.6322,"lng":120.3001,"type":"food","weather":"sunny","time":"22:40","desc":"☀️ 晴天顺逛：就在老江总店路口转角，买杯现打木瓜牛奶散步即回","budget":"NT$70","detail":"离老江仅50米，零绕路！不吃生猛海鲜大摊，只买路口「郑老牌木瓜牛奶」（NT$70）感受南台湾夜风即可。","pay":{"cash":1},"xhsKeyword":"高雄 六合夜市 郑老牌木瓜牛奶","gmap":"六合觀光夜市","id":"d1-5"}]},{"id":2,"label":"D2 高雄→台南","date":"12月20日（周日）· 高雄盐埕驳二 → 台南孔庙 & 花园夜市","title":"D2 轻轨港湾漫游 → 台铁赴台南 & 周日花园夜市","color":"#34c759","routeNote":"🚃 门口篱仔内站搭轻轨看海港 → 驳二/栈贰库 → 盐埕平价老店午餐 → 台铁高雄至台南（35分钟） → 南美馆2馆/窄门咖啡（周一休馆故必周日逛！） → 晚上晴天花园夜市 / 雨天度小月+林百货","locations":[{"name":"驳二艺术特区 & 大港桥","lat":22.6199,"lng":120.2817,"type":"spot","weather":"sunny","time":"10:15","desc":"☀️ 晴天主线：从酒店门口篱仔内C1搭轻轨直达驳二大义站，沿海港看旋转大港桥与海风仓库群","budget":"户外免费","detail":"退房后若带行李箱可先寄存在高雄车站或盐埕埔站置物柜；轻轨沿海湾行驶风景极美。","pay":{"easycard":1},"xhsKeyword":"高雄 驳二艺术特区 大港桥","gmap":"駁二藝術特區","id":"d2-1"},{"name":"栈贰库 KW2（全室内海景百年仓库）","lat":22.6188,"lng":120.2768,"type":"spot","weather":"rainy","time":"10:15","desc":"🌧️ 雨天切换：轻轨哈玛星/驳二蓬莱站旁，全室内冷气文创仓库，隔着落地窗看高雄港轮船不淋雨","budget":"免费入场","detail":"百年码头仓库改建，里面全是文创小店、手作甜品与临海落地窗座位，下雨刮风也能舒舒服服看海。","pay":{"cash":1,"card":1,"easycard":1},"xhsKeyword":"高雄 栈贰库","gmap":"棧貳庫+KW2","id":"d2-2"},{"name":"港园牛肉面（盐埕总店）","lat":22.6211,"lng":120.2859,"type":"food","weather":"both","time":"12:00","desc":"高雄70年口碑第一 · 必点「牛肉拌面」（纯大块软烂全熟牛腱肉 + 附牛骨清汤）","budget":"NT$140","detail":"✅ 100%无内脏、全熟软烂！从驳二步行仅5分钟。\n⚠️ 点单口令：直接点「牛肉拌面」（蒜香酱汁拌Q弹宽扁面，铺满厚切牛腱肉），避开猪脚面即可。室内冷气充足，翻台极快（≤10分钟）。","pay":{"cash":1},"xhsKeyword":"高雄 港园牛肉面 牛肉拌面","dianpingKeyword":"港园牛肉面 盐埕","gmap":"港園牛肉麵","id":"d2-3"},{"name":"高雄婆婆冰（盐埕旗舰店）","lat":22.6238,"lng":120.2836,"type":"drink","weather":"both","time":"12:55","desc":"距港园步行4分钟 · 1946年古早味手工芋泥红豆冰 / 水果冰","budget":"NT$80–110","detail":"盐埕甜品老字号，手工熬煮芋泥绵密不死甜，室内座位宽敞，吃完正好搭捷运去高雄火车站。","pay":{"cash":1},"xhsKeyword":"高雄婆婆冰 盐埕","dianpingKeyword":"高雄婆婆冰","gmap":"高雄婆婆冰+旗艦店","id":"d2-4"},{"name":"台铁高雄站 → 台铁台南站","lat":22.9971,"lng":120.2129,"type":"transport","weather":"both","time":"14:10","desc":"车程仅32–45分钟，班次极密（区间快直接刷悠游卡即上车），台南站打车5分钟或步行15分钟到旅舍","budget":"NT$68–106","detail":"台铁台南站就在市中心古迹圈！拖行李出站打车仅5分钟（约NT$100）直达南门路艸祭Book inn旅舍，轻装步行约15分钟。","pay":{"easycard":1,"cash":1,"card":1},"gmap":"台南火車站","id":"d2-5"},{"name":"艸祭Book inn旅舍（Cao Ji Book Inn）","lat":22.9896,"lng":120.2043,"type":"hotel","weather":"both","time":"15:30","desc":"中西区南门路71号（Booking 9.5分传奇二手书店青旅！）· 孔庙正对面、窄门咖啡就在隔壁步行10秒","detail":"已订2晚（12/20–12/22）。位置封神：出门10秒到窄门咖啡、步行2分钟到南美馆2馆与台湾文学馆、步行5分钟到林百货；书柜床位与露台景观极出片。","xhsKeyword":"台南 艸祭Book inn 旅舍","gmap":"艸祭Book+inn","id":"d2-6"},{"name":"台南市美术馆 2 馆 & 国立台湾文学馆","lat":22.9904,"lng":120.2048,"type":"spot","weather":"both","time":"16:15","desc":"距艸祭旅舍步行仅2分钟！必在周日逛（周一两馆均休馆！）纯白几何建筑看夕阳 / 雨天逛室内百年州厅文学展","budget":"南美馆 NT$200 / 文学馆免费","detail":"☀️ 晴天在南美馆2馆纯白阶梯拍光影夕阳；🌧️ 雨天进南美馆室内展厅 + 马路斜对面免费的国立台湾文学馆（日治台南州厅古迹）。","pay":{"cash":1,"card":1,"easycard":1},"xhsKeyword":"台南市美术馆2馆","gmap":"臺南市美術館2館","id":"d2-7"},{"name":"窄门咖啡馆","lat":22.9899,"lng":120.2043,"type":"drink","weather":"both","time":"17:30","desc":"就在艸祭旅舍隔壁（南门路67号，出门步行10秒！）· 侧身挤进38公分窄巷，在百年日治老洋楼窗边喝咖啡","budget":"NT$180–260","detail":"周日营业至20:00（周三公休）。二楼木地板窗外就是孔庙老榕树，一个人坐窗边极有府城老派情调。","pay":{"cash":1},"xhsNote":"台南 solotrip 美食合集 无名米糕 阿美古早味蛋糕","xhsKeyword":"台南 窄门咖啡","dianpingKeyword":"窄门咖啡 台南","gmap":"窄門咖啡","id":"d2-8"},{"name":"花园夜市（周日限定营业！）","lat":23.0103,"lng":120.1997,"type":"food","weather":"sunny","time":"19:15","desc":"☀️ 晴天晚餐：台南最大夜市（周日必冲，周一无花园夜市！）无内脏平价五件套","budget":"NT$160–240","detail":"✅ 无内脏精选点单：\n1. 二师兄古早味卤味（现炒卤香，专挑豆干/甜不辣/小鸡腿）\n2. 统大碳烤香鸡排\n3. 陈家阿嬷拔丝地瓜\n4. 董家冰烧麻糬（热花生芝麻麻糬）\n5. 阿美甘草芭乐（解腻）。\n从孔庙打车约12分钟即达。","pay":{"cash":1},"xhsNote":"台南 solotrip 美食合集 无名米糕 阿美古早味蛋糕","xhsKeyword":"台南 花园夜市 必吃","dianpingKeyword":"花园夜市 台南","gmap":"台南花園夜市","id":"d2-9"},{"name":"林百货 & 度小月担仔面（中正旗舰店）","lat":22.9922,"lng":120.2028,"type":"food","weather":"rainy","time":"19:00","desc":"🌧️ 雨天晚餐切换：大雨天露天花园夜市不出摊！改在南美馆旁步行3分钟吃担仔面+逛日治五层古迹百货","budget":"NT$140–220","detail":"度小月就在林百货斜对面：一碗鲜虾肉燥担仔面（NT$90）+ 黄金虾卷，全熟零内脏、室内干净精致；饭后逛1932年指针式电梯古迹「林百货」选文创手信。","pay":{"cash":1,"card":1},"xhsKeyword":"台南 林百货 度小月","dianpingKeyword":"度小月担仔面 中正路","gmap":"度小月擔仔麵+台南中正旗艦店","id":"d2-10"}]},{"id":3,"label":"D3 台南全日","date":"12月21日（周一）· 奇美博物馆 → 国华街 → 安平 → 老宅药膳&夜咖","title":"D3 奇美纯白宫殿 → 国华街小吃三连 → 安平日落 & 百年老宅夜","color":"#ff3b30","routeNote":"🏛️ 周一奇美博物馆正常开馆且清净（台铁台南→保安仅9分钟！） → 国华街50米无内脏三连（周二公休故必周一吃！） → 晴天安平豆花+渔光岛日落 / 雨天赤嵌楼+戎馆室内古迹 → 博仁堂一人药膳盅 + 永乐市场2F秘氏夜间咖啡","locations":[{"name":"奇美博物馆 Chimei Museum","lat":22.9348,"lng":120.2261,"type":"spot","weather":"both","time":"09:30","desc":"周一正常开放（周三才休！）· 台铁台南站坐区间车9分钟到保安站即达，常设展西洋艺术/乐器/动物四厅极震撼","budget":"常设展 NT$200","detail":"🚆 顺路交通：从艸祭旅舍打车5分钟到台南站（或直接打车15分钟直达奇美）→ 刷悠游卡搭台铁区间车2站到「保安站」（NT$15，9分钟）→ ☀️晴天穿公园步行10分钟拍阿波罗喷泉；🌧️雨天出保安站打车3分钟直达正门室内深逛3.5小时。","pay":{"cash":1,"card":1,"easycard":1},"xhsKeyword":"台南 奇美博物馆 攻略","gmap":"奇美博物館","id":"d3-1"},{"name":"国华街无内脏三连：一味品碗粿 + 金得春卷 + 修安豆花","lat":22.9977,"lng":120.1993,"type":"food","weather":"both","time":"13:00","desc":"三家相距不到50米（有骑楼遮雨棚）· ⚠️一味品与金得周二均公休，务必锁定今天周一吃！","budget":"合计 NT$150（三样）","detail":"✅ 100%零内脏核验通过：\n1. 一味品碗粿（必比登，NT$40）：纯在来米浆+火烧虾仁+猪肉块，Q弹咸香；\n2. 金得春卷（斜对面，NT$55）：虾仁高丽菜猪肉花生糖粉，平底锅微煎酥皮；\n3. 修安扁担豆花（步行30米，NT$55）：手工粉粿+传统豆花。","pay":{"cash":1},"xhsNote":"台南 solotrip 美食合集 无名米糕 阿美古早味蛋糕","xhsKeyword":"台南 国华街 一味品碗粿 金得春卷","dianpingKeyword":"一味品碗粿","gmap":"一味品碗粿","id":"d3-2"},{"name":"赤嵌楼（国定古迹，周一开放）","lat":22.9975,"lng":120.2028,"type":"spot","weather":"both","time":"14:20","desc":"从国华街步行6分钟即达 · 荷兰普罗民遮城遗址与红瓦飞檐锦鲤池，晴雨皆宜","budget":"门票 NT$70","detail":"顺路可看马路对面的祀典武庙红墙。若下雨不想去海边，下午可在赤嵌楼+国华街+正兴街戎馆（室内古迹戏院）慢逛。","pay":{"cash":1,"easycard":1},"xhsKeyword":"台南 赤嵌楼","gmap":"赤崁樓","id":"d3-3"},{"name":"安平树屋 & 同记安平豆花（总店）","lat":23.0035,"lng":120.1598,"type":"spot","weather":"sunny","time":"15:30","desc":"☀️ 晴天海岸线：巨型百年榕树盘根老仓库奇观 + 顺路吃一碗40年老字号竹炭黑豆柠檬豆花","budget":"树屋 NT$70 + 豆花 NT$45","detail":"从赤嵌楼搭2路公车或打车约15分钟即达。同记安平豆花（安北路433号）就在去海边顺路上，白豆花/黑豆豆花细嫩清爽。","pay":{"cash":1,"easycard":0.5},"xhsKeyword":"台南 安平树屋 同记安平豆花","gmap":"安平樹屋","id":"d3-4"},{"name":"渔光岛月牙湾（台湾海峡日落）","lat":22.9818,"lng":120.1562,"type":"spot","weather":"sunny","time":"16:50","desc":"☀️ 晴天高光：穿过森林木栈道就是黑沙滩与大海，17:15看冬日金色夕阳沉入海峡","budget":"免费","detail":"12月日落约17:15–17:20，建议16:45前到；日落后海风转凉记得披防风外套，直接叫Uber回中西区神农街（约15分钟）。","xhsKeyword":"台南 渔光岛 日落","gmap":"漁光島","id":"d3-5"},{"name":"矮仔成虾仁饭（中西区顺路备选）","lat":22.9888,"lng":120.1973,"type":"food","weather":"rainy","time":"16:30","desc":"🌧️ 雨天不去海边时的顺路加餐：百年柴鱼高汤火烧虾仁饭（室内座）","budget":"NT$70–90","detail":"⚠️ 安心点单口令：纯火烧虾仁+湿润高汤米饭零内脏；若加点招牌煎鸭蛋，记得跟店员说「鸭蛋要煎全熟」！","pay":{"cash":1},"xhsKeyword":"台南 矮仔成虾仁饭","dianpingKeyword":"矮仔成虾仁饭","gmap":"矮仔成蝦仁飯","id":"d3-6"},{"name":"博仁堂（米其林必比登 · 单人药膳老宅）","lat":22.9972,"lng":120.2007,"type":"food","weather":"both","time":"18:45","desc":"赤嵌楼与神农街正中间（步行4分钟）· 百年中药铺改建老宅，「一人一盅」热炖鸡汤套餐（⚠️周二休，必周一吃！）","budget":"NT$230–280（全套）","detail":"✅ 独旅平价精致天花板：不用凑大桌！一人一份「十全大补鸡腿盅」或「何首乌排骨盅」+ 麻油面线 + 冰糖银耳甜汤，100%全熟温润无内脏，冬季夜晚喝完通体舒畅。","pay":{"cash":1},"xhsKeyword":"台南 博仁堂 药膳","dianpingKeyword":"博仁堂 台南","gmap":"博仁堂+台南","id":"d3-7"},{"name":"神农街灯笼夜散步 & 台南·秘氏咖啡","lat":22.9976,"lng":120.1977,"type":"drink","weather":"both","time":"20:15","desc":"不喝酒的绝美夜晚（营业至22:00）：逛完神农街古巷灯笼，走3分钟上永乐市场2楼1960老香港秘境喝手冲吃提拉米苏","budget":"NT$160–240","detail":"秘氏咖啡藏在国华街永乐市场二楼老居民楼里（周一营业，周三/四休），推门像走进《花样年华》片场，安静温暖，完美替代酒吧夜生活。","pay":{"cash":1},"xhsKeyword":"台南 秘氏咖啡 永乐市场","dianpingKeyword":"秘氏咖啡 台南","gmap":"台南秘氏咖啡","id":"d3-8"}]},{"id":4,"label":"D4 台南→台北","date":"12月22日（周二）· 台南顺路去车站吃古早味 → 台铁北上 → 大稻埕 & 宁夏夜市","title":"D4 台南古早味收官 → 台铁北上台北 → 大稻埕 & 宁夏夜市","color":"#af52de","routeNote":"🍚 从艸祭旅舍往台南火车站方向顺路吃炮店米糕 + 买阿美20元现包麻糍上火车 → 台铁EMU3000直达台北车站 → 步行5分钟住进青旅 → 晴天大稻埕河岸+宁夏夜市 / 雨天中山地下书街一路不淋雨逛到诚品南西","locations":[{"name":"无名米糕（炮店米糕）","lat":22.9936,"lng":120.2081,"type":"food","weather":"both","time":"09:35","desc":"从艸祭往台南火车站顺路步行约8分钟！小红书独旅高赞回访老店（周日休、周二09:30开门）","budget":"NT$80–110","detail":"✅ 零内脏必点：小份糯米肉燥鱼松米糕（NT$30）+ 鲜甜蛤仔汤（NT$50），糯米粒粒分明咸甜适口，单人百元台币不到吃超满足。","pay":{"cash":1},"xhsNote":"台南 solotrip 美食合集 无名米糕 阿美古早味蛋糕","xhsKeyword":"台南 无名米糕 炮店米糕","dianpingKeyword":"炮店米糕 台南","gmap":"無名米糕+炮店米糕","id":"d4-1"},{"name":"阿美现烤古早味蛋糕（东菜市总店）","lat":22.9927,"lng":120.2096,"type":"drink","weather":"both","time":"10:20","desc":"距炮店米糕步行2分钟（民权路一段88号）· 买门口现包芝麻花生麻糍（NT$20/粒）+ 浓香大蛋挞带上火车吃","budget":"NT$65–120","detail":"甜品控宝藏老铺！现做麻糍每天中午前就抢光（芝麻加花生口味封神），再买一枚大蛋挞或芋泥古早味蛋糕，在北上台铁上配茶绝配。","pay":{"cash":1},"xhsNote":"台南 solotrip 美食合集 无名米糕 阿美古早味蛋糕","xhsKeyword":"台南 阿美现烤古早味蛋糕 麻糍","gmap":"阿美現烤古早味蛋糕+民權路","id":"d4-2"},{"name":"台铁台南站 → 台北车站（EMU3000 新自强号）","lat":25.0478,"lng":121.517,"type":"transport","weather":"both","time":"11:30","desc":"11:00退房从艸祭打车5分钟到台南站 · 抢「自强(3000)/普悠玛」约3小时20分直达台北车站","budget":"一般座 NT$738","detail":"⚠️ 订票铁律：用「台铁e訂通」App 认准标有「自强(3000)」或「普悠玛」班次（线上刷卡，直接刷手机QR码进站），避开4.5小时以上的旧车次。","pay":{"card":1,"cash":1},"reserve":"https://www.railway.gov.tw/","gmap":"台北車站","id":"d4-3"},{"name":"Just Live Hostel（享住青旅）","lat":25.0457,"lng":121.5152,"type":"hotel","weather":"both","time":"15:30","desc":"中正区馆前路8号B1 · 台北车站正对面（Z4出口步行4分钟），已订3晚（12/22–12/25）","detail":"交通王炸支点：台铁、捷运红/蓝线、桃园机场捷运A1全部在步行5–6分钟圈内；明天12/23早上10:00西门站包车出发，从青旅步行10分钟或坐蓝线1站即达。","gmap":"台北市中正區館前路8號","id":"d4-4"},{"name":"迪化街骑楼 & 幻猻家珈琲 Pallas Cafe","lat":25.0558,"lng":121.5101,"type":"drink","weather":"both","time":"16:40","desc":"红砖巴洛克老街散步 + 安静日式老屋喝自家烘焙手冲配手工焦糖布丁（平价不超预算）","budget":"NT$260–320","detail":"迪化街全程有百年红砖骑楼遮阴避小雨；顺路还能买一颗50元的「蔡记麦芽糖草莓大福」或「妙口肉包（NT$25）」。","pay":{"cash":1},"xhsNote":"在台北 如果要去咖啡店 Alchemist Simple Kaffa","xhsKeyword":"台北 大稻埕 幻猻家珈琲","dianpingKeyword":"幻猻家珈琲","gmap":"幻猻家珈琲+Pallas+Cafe","id":"d4-5"},{"name":"大稻埕码头货柜市集（淡水河晚风）","lat":25.0569,"lng":121.5076,"type":"spot","weather":"sunny","time":"17:30","desc":"☀️ 晴天傍晚：从迪化街水门走出去3分钟就是淡水河岸，看夕阳余晖与河岸灯串亮起","budget":"免费","detail":"吹完河风沿着民生西路直走12分钟就能笔直走进宁夏夜市，完全是一条直线不绕弯！","xhsKeyword":"台北 大稻埕码头 日落","gmap":"大稻埕碼頭貨櫃市集","id":"d4-6"},{"name":"诚品 R79 中山地下书街 → 诚品生活南西","lat":25.0523,"lng":121.5204,"type":"spot","weather":"rainy","time":"17:30","desc":"🌧️ 雨天切换：从台北车站直接走地下通道进全台最长地下书街R79，全程滴雨不沾直通中山站诚品南西！","budget":"免费逛书店","detail":"台北车站地下迷宫神仙路线：沿中山地下街R7–R10一路都是独立书柜、黑胶与文创插画展，尽头直接连通诚品生活南西5F书店（营业至22:00）。","pay":{"card":1,"easycard":1,"cash":1},"xhsKeyword":"台北 诚品R79 中山地下书街","gmap":"誠品生活南西","id":"d4-7"},{"name":"宁夏夜市 & 豆花庄（无内脏平价四件套）","lat":25.0555,"lng":121.5153,"type":"food","weather":"both","time":"19:15","desc":"离大稻埕与中山站均步行10分钟 · 必比登方家鸡肉饭 + 刘芋仔蛋黄芋饼 + 蚵仔煎 + 豆花庄花生芋头豆花","budget":"合计 NT$210–250","detail":"✅ 零内脏避坑清单（避开猪肝荣仔）：\n1. 方家鸡肉饭（必比登，鸡丝饭+卤豆腐 NT$85）\n2. 刘芋仔蛋黄芋饼/香酥芋丸（流动快，NT$35/颗）\n3. 圆环边蚵仔煎（NT$95）\n4. 豆花庄（宁夏路49号有宽敞室内座，花生粉圆豆花 NT$65）。\n注：若下大雨不想走露天摊，直接进旁边室内豆花庄+诚品南西B1美食层。","pay":{"cash":1,"easycard":0.5},"xhsKeyword":"台北 宁夏夜市 刘芋仔 方家鸡肉饭 豆花庄","dianpingKeyword":"宁夏夜市","gmap":"寧夏夜市","id":"d4-8"}]},{"id":5,"label":"D5 北海岸包车","date":"12月23日（周三）· 10:00西门站包车：野柳 → 九份 → 黄金瀑布 → 十三层/阴阳海 → 十分瀑布 & 放天灯","title":"D5 北海岸 + 九份 + 十分全景包车一日游","color":"#007aff","routeNote":"🚐 已锁定12/23包车全线直达（免转车免排队！）：10:00西门站上车 → 野柳地质公园（女王头） → 九份老街（阿妹茶楼/阿柑姨芋圆/海景茶屋） → 黄金瀑布 → 十三层遗址/阴阳海 → 十分瀑布（16:30停止入园请卡好时间） → 十分老街黄昏放天灯 → 躺回台北！","locations":[{"name":"捷运西门站（10:00 包车集合上车）","lat":25.0422,"lng":121.5082,"type":"transport","weather":"both","time":"10:00","desc":"从 Just Live Hostel 步行约10分钟，或捷运蓝线坐1站即达西门站集合上车","detail":"💡 出发前备好：轻便折叠伞、防风外套（野柳与九份海风大且比市区低3–4℃）、少量台币现金（买野柳门票、九份芋圆与十分天灯）。","pay":{"easycard":1,"cash":1},"gmap":"捷運西門站","id":"d5-1"},{"name":"野柳地质公园（女王头奇岩海岸）","lat":25.2056,"lng":121.69,"type":"spot","weather":"both","time":"11:00","desc":"北海岸必看世界级海蚀地貌：女王头、俏皮公主、烛台石与蕈状岩海岬","budget":"门票 NT$120","detail":"全园区平缓好走，停留约1–1.5小时；拍摄女王头有排队动线，若人多可从侧面角度先拍。海岬风大建议穿防风外套、备帽绳。","pay":{"cash":1,"easycard":1,"card":1},"xhsKeyword":"台湾 野柳地质公园 女王头","gmap":"野柳地質公園","id":"d5-2"},{"name":"九份老街 · 阿妹茶楼 & 阿柑姨芋圆","lat":25.1095,"lng":121.8453,"type":"food","weather":"both","time":"13:00","desc":"包车直抵山城！先吃55元山顶观海长窗「阿柑姨热综合芋圆」+ 竖崎路打卡《千与千寻》阿妹茶楼红灯笼阶梯","budget":"芋圆 NT$55 + 卤味/小吃 NT$100","detail":"✅ 零内脏平价点单：阿柑姨热综合芋圆（NT$55，室内有顶观海长廊不怕雨）+ 护理长的店蜂蜜卤味（专挑百页豆腐/甜不辣/杏鲍菇）。","pay":{"cash":1},"xhsKeyword":"九份老街 阿妹茶楼 阿柑姨芋圆","dianpingKeyword":"阿柑姨芋圆","gmap":"阿柑姨芋圓","id":"d5-3"},{"name":"九份海景茶屋：hima cafe（晴）/ 海悦楼（雨）","lat":25.1083,"lng":121.8441,"type":"drink","weather":"both","time":"13:45","desc":"☀️晴天去竖崎路18号「hima cafe 暇咖啡」落地窗吃布丁；🌧️雨天进阿妹正对面「海悦楼」室内玻璃窗正拍阿妹全景吃热简餐","budget":"NT$260–380","detail":"• hima cafe（晴/阴首选）：招牌焦糖布丁+海景大窗（现场候位、限时90分钟，出发前扫一眼IG确认无店休）；\n• 海悦楼（雨天首选）：单点热高山茶或一人份风味小火锅，隔绝风雨俯拍阿妹茶楼全景。","pay":{"cash":1,"card":0.5},"xhsNote":"新北九份 藏在山上的海景咖啡厅 hima cafe","xhsKeyword":"九份 海悦楼 hima cafe","dianpingKeyword":"海悦楼茶坊 九份","gmap":"海悅樓景觀茶坊","id":"d5-4"},{"name":"黄金瀑布（金水公路秘境）","lat":25.1172,"lng":121.8614,"type":"spot","weather":"both","time":"15:10","desc":"包车专属福利（公车难串！）· 金瓜石矿区富含金属矿物质冲刷出的金黄色岩石瀑布，车停路边下车即拍","budget":"免费（停留约15分钟）","detail":"矿水呈酸性不可下水触碰；就在九份下山往海边的金水公路上，包车顺路停靠极省力。","xhsKeyword":"台湾 金瓜石 黄金瀑布","gmap":"黃金瀑布","id":"d5-5"},{"name":"十三层遗址 & 阴阳海","lat":25.1205,"lng":121.863,"type":"spot","weather":"both","time":"15:35","desc":"台版「天空之城」水湳洞选炼厂废墟 + 矿溪入海形成的奇特金黄与湛蓝双色海湾","budget":"免费（停留约20分钟）","detail":"沿着黄金瀑布往下开仅5分钟即达水湳洞观景平台，可同时把山腰十三层遗址与海岸阴阳海收入镜头。","xhsKeyword":"台湾 十三层遗址 阴阳海","gmap":"水湳洞陰陽海","id":"d5-6"},{"name":"十分瀑布公园","lat":25.0488,"lng":121.7875,"type":"spot","weather":"sunny","time":"16:15","desc":"☀️ 晴天/小雨走：台版尼加拉帘幕瀑布！⚠️冬季16:30停止入园（17:00闭园），务必请司机把控好前面节奏","budget":"免费入园","detail":"🌧️ 若遇中大雨或时间超16:20，果断跳过瀑布直接去5分钟车程外的十分老街放天灯，更从容不赶。","xhsKeyword":"台北 十分瀑布","gmap":"十分瀑布","id":"d5-7"},{"name":"十分老街铁道放天灯 & 溜哥鸡翅包饭 → 包车回台北","lat":25.0456,"lng":121.7778,"type":"spot","weather":"both","time":"17:00","desc":"傍晚蓝调时刻在铁道放天灯最梦幻！天灯防泼水、店员免费帮拍录像，吃完鸡翅包饭直接坐包车回台北市区","budget":"单色天灯 NT$200 + 鸡翅包饭 NT$75","detail":"✨ 傍晚17:00–17:30天色刚暗下来时，点亮的天灯升空比大白天美十倍！溜哥鸡翅包饭（纯去骨鸡翅包火腿蛋炒饭，无内脏）就在老街铁道边；放完直接回青旅休息，彻底免去挤平溪线和排公车的痛苦。","pay":{"cash":1},"xhsKeyword":"十分老街 放天灯 晚上 一个人","dianpingKeyword":"十分老街","gmap":"十分老街","id":"d5-8"}]},{"id":6,"label":"D6 台北故宫·101","date":"12月24日（周四·平安夜）· 捷运红线一线贯通：故宫 → 永康街 → 赤峰诚品 → 101圣诞灯海","title":"D6 台北故宫国宝 → 永康必比登 → 赤峰街甜品 & 101平安夜","color":"#ff2d55","routeNote":"🚇 全天零换乘！只坐青旅门口「捷运红线（淡水信义线）」从北往南串到底：士林转红30直进故宫正馆B1 → 东门站平价必比登金鸡园小笼包 → 中山站赤峰街甜品+诚品南西 → 晴天象山俯瞰101 / 雨天信义百货遮雨空桥拍平安夜灯海","locations":[{"name":"国立故宫博物院（红30直达正馆B1）","lat":25.1024,"lng":121.5485,"type":"spot","weather":"both","time":"09:00","desc":"9点开门第一批进馆避开团客！台北车站搭红线12分钟至士林站1号口，转【红30】公车直接开进正馆B1室内入口（下雨也不淋湿！）","budget":"门票 NT$350","detail":"🏛️ 看展顺序：一进馆直奔 3F 看肉形石、翠玉白菜、毛公鼎三大镇馆之宝（9:00–9:40几乎不用排长队），再慢慢往下看宋瓷、书画与珍玩厅。☀️若放晴出馆可顺逛旁边中式庭院「至善园」。","pay":{"card":1,"cash":1,"easycard":1},"xhsKeyword":"台北故宫博物院 攻略 路线","gmap":"國立故宮博物院","id":"d6-1"},{"name":"好公道金鸡园（东门永康街 · 米其林必比登）","lat":25.0327,"lng":121.5298,"type":"food","weather":"both","time":"13:00","desc":"平价替代鼎泰丰！捷运东门站5号口步行3分钟，40年手工现包小笼包+虾仁烧卖+红豆松糕（周四正常营业，免服务费！）","budget":"NT$180–260","detail":"✅ 低于NT$300吃必比登！二楼室内堂食区干净舒适，小笼包一笼8颗仅NT$160，再配一碗油豆腐细粉或一块重油酥饼/红豆松糕，全熟无内脏、单人零压力。\n（顺路加分：拐角可买半张50元的天津葱抓饼叮嘱全熟蛋，或90元的永康芋头大王热芋头汤/冰）。","pay":{"cash":1},"xhsKeyword":"台北 永康街 好公道金鸡园","dianpingKeyword":"好公道金鸡园 永康街","gmap":"好公道金雞園","id":"d6-2"},{"name":"中正纪念堂（自由广场）","lat":25.0356,"lng":121.5197,"type":"spot","weather":"sunny","time":"14:30","desc":"☀️ 晴天顺路散步：从永康街沿爱国东路散步12分钟（或红线坐1站），看蓝白琉璃瓦宏伟广场与两厅院飞檐","budget":"免费","detail":"逛完直接从捷运中正纪念堂站搭红线4站直达中山站喝下午茶。","xhsKeyword":"台北 中正纪念堂 拍照","gmap":"中正紀念堂","id":"d6-3"},{"name":"赤峰街文创巷弄 & 果昂甜品 illuminé（或货室甜品）","lat":25.0542,"lng":121.5194,"type":"drink","weather":"both","time":"15:45","desc":"捷运中山站出口步行3分钟 · 台北最好逛的独立选物街区 + 周四营业的手作北海道生乳水果蛋糕卷 / 文青刨冰甜汤","budget":"NT$140–220","detail":"✅ 公休日已核验（避开周四公休的白水豆花）：\n• 果昂甜品（赤峰街43-1号，周四12:30–19:00开）：手作当季水果塔与生乳卷极惊艳；\n• 货室甜品（赤峰街71巷34号）：日式纯白小屋吃花生红豆汤圆或奶茶刨冰（NT$120–160）。","pay":{"cash":1},"xhsNote":"在台北 如果要去咖啡店 Alchemist Simple Kaffa","xhsKeyword":"台北 赤峰街 果昂甜品 货室甜品","dianpingKeyword":"果昂甜品 台北","gmap":"果昂甜品+illuminé","id":"d6-4"},{"name":"诚品生活南西（不喝酒文艺基地 · 零绕路）","lat":25.0523,"lng":121.5204,"type":"spot","weather":"both","time":"17:00","desc":"就在捷运中山站1号口正上方！老戏院改建的5F挑高独立书店+台湾在地杂志选物，雨天更是绝佳避雨天堂","budget":"免费入场","detail":"比去松烟顺路10倍（不用多走18分钟路）！5楼书店保留了当年今日戏院的圆拱吊顶，挑本台版书坐一会儿超治愈，之后直接下楼搭红线直奔象山/101。","pay":{"card":1,"cash":1,"easycard":1,"alipay":1},"xhsKeyword":"台北 诚品生活南西 书店","gmap":"誠品生活南西","id":"d6-5"},{"name":"象山亲山步道（六巨石俯瞰 101 夜景）","lat":25.0274,"lng":121.5759,"type":"spot","weather":"sunny","time":"18:15","desc":"☀️ 晴天免费百万夜景：捷运红线终点「象山站」2号口出，爬阶梯约20分钟即抵摄影台与六巨石，看平安夜101亮灯","budget":"免费","detail":"⚠️ 🌧️雨天绝对不爬象山（石阶湿滑且起雾）！下雨直接在前面一站「台北101/世贸站」下车走地下通道进商场空桥。","xhsKeyword":"台北 象山 101夜景","gmap":"象山六巨石","id":"d6-6"},{"name":"台北 101 & 信义商圈平安夜圣诞灯海（遮雨空桥连廊）","lat":25.0339,"lng":121.5645,"type":"spot","weather":"both","time":"19:30","desc":"平安夜仪式感拉满！☀️晴天逛香堤大道露天圣诞市集与街头音乐；🌧️雨天全程走101—微风南山—新光三越全有顶空中天桥拍灯海不湿鞋！","budget":"逛灯海免费","detail":"信义商圈拥有全台北最密集的圣诞树与灯饰走廊，连廊半空机位拍车流+圣诞灯海极出片；逛完搭板南线或红线15分钟直达台北车站青旅。","pay":{"card":1,"cash":1,"alipay":1,"easycard":1},"xhsKeyword":"台北 信义商圈 圣诞 平安夜","gmap":"台北101","id":"d6-7"},{"name":"临江街夜市 · 御品元冰火汤圆 / 101 B1美食街","lat":25.0306,"lng":121.5543,"type":"food","weather":"both","time":"20:30","desc":"平价平安夜热食：☀️晴天顺路去信义安和站旁必比登「御品元桂花冰火汤圆」+ 梁记卤味；🌧️雨天直接在101 B1室内美食街吃热面点","budget":"NT$90–220","detail":"御品元冰火汤圆（必比登，NT$90）：滚烫手工芝麻花生大汤圆铺在桂花柠檬清冰上，淋桂花酿冷热交融，甜品控必吃！雨天不想走出去就在101 B1美食广场室内解决（NT$180–250），完全不超预算。","pay":{"cash":1},"xhsKeyword":"台北 御品元冰火汤圆 临江街夜市","dianpingKeyword":"御品元冰火汤圆","gmap":"御品元冰火湯圓+台北總店","id":"d6-8"}]},{"id":7,"label":"D7 台博馆·返港","date":"12月25日（周五）· 青旅3分钟步行圈博物馆+必比登牛肉面 → 桃园T1返港","title":"D7 门口百年台博馆 & 3分钟必比登牛肉面 → 桃园T1返港","color":"#30b0c7","routeNote":"🧳 09:30退房行李存青旅 → 门口步行2分钟逛百年台博馆+恐龙金库（仅NT$30！） → 步行3分钟吃必比登刘山东清炖牛肉面（NT$160–200） → 西门町/微风北车买平价手信 → ⚠️14:00拿行李进机捷A1搭14:15直达车，14:51抵桃园T1办香港快运值机（17:40起飞）","locations":[{"name":"国立台湾博物馆（本馆 + 斜对面土银古生物馆）","lat":25.0428,"lng":121.515,"type":"spot","weather":"both","time":"09:40","desc":"就在青旅馆前路尽头（步行仅2分钟/200米）！30台币刷悠游卡连逛两座百年国定古迹：希腊圆顶彩绘玻璃大厅 + 原银行神秘金库与巨型恐龙骨架","budget":"两馆联票仅 NT$30！","detail":"周五09:30开门，全室内恒温且离青旅仅200米，是全台湾性价比最高、最零误机风险的博物馆行程！","pay":{"easycard":1,"cash":1,"card":1},"xhsKeyword":"台北 国立台湾博物馆 土银展示馆 恐龙","gmap":"國立臺灣博物館","id":"d7-1"},{"name":"刘山东牛肉面（米其林必比登 · 距青旅步行3分钟）","lat":25.0462,"lng":121.5137,"type":"food","weather":"both","time":"11:30","desc":"开封街一段14巷2号（青旅旁220米零绕路！）· 70年传奇老店必点「清炖台湾黄牛肉面」，汤头清甜配手工粗面+蒜苗豆豉","budget":"NT$160–200","detail":"✅ 100%全熟厚切牛腩块、零内脏（不点牛杂即可），周五08:00–18:00营业！11:30赶在上班族午休前到几乎不用排队，一碗两百台币内吃米其林必比登。","pay":{"cash":1},"xhsKeyword":"台北 刘山东牛肉面 清炖","dianpingKeyword":"刘山东牛肉面","gmap":"劉山東牛肉麵","id":"d7-2"},{"name":"西门町 · 天天利卤肉饭（晴天顺逛备选）","lat":25.045,"lng":121.5073,"type":"food","weather":"sunny","time":"12:30","desc":"☀️ 晴天胃口还有余量可步行10分钟逛西门町红楼/徒步区，吃一碗小份卤肉饭（仅NT$45–65）","budget":"NT$50–90","detail":"⚠️ 安心点单口令：若加招牌荷包蛋，务必跟阿姨说「蛋要煎全熟」！","pay":{"cash":1},"xhsKeyword":"台北 西门町 天天利美食坊","dianpingKeyword":"天天利美食坊","gmap":"天天利美食坊","id":"d7-3"},{"name":"微风台北车站 1F/2F（一站式平价伴手礼城）","lat":25.0478,"lng":121.517,"type":"spot","weather":"both","time":"13:00","desc":"就在青旅正对面台北车站大厅内（🌧️雨天全程地下连通不撑伞！）· 免跑远排长队，一站买齐裕珍馨奶油酥饼、糖村牛轧糖、快车肉干","budget":"按需采购（单盒 NT$180–380）","detail":"全部专柜可刷信用卡/支付宝/微信，买完直接走5分钟回青旅装进托运行李箱，不用手提大包小包挤地铁！","pay":{"card":1,"alipay":1,"cash":1,"easycard":1},"xhsKeyword":"台北车站 伴手礼 必买","gmap":"微風台北車站","id":"d7-4"},{"name":"桃园机场捷运 A1 台北车站 → 桃园机场 T1（UO115 返港）","lat":25.0487,"lng":121.5137,"type":"transport","weather":"both","time":"14:15","desc":"14:00回青旅取行李 → 步行6分钟（雨天走站前地下街直通）进A1台北车站，搭14:15紫色直达车36分钟抵A12第一航厦！","budget":"机捷 NT$150（刷悠游卡/信用卡感应进闸）","detail":"⚠️ 关键提醒：香港快运（UO115，17:40台北桃园T1 → 19:45香港T1）不支持在A1台北车站市区预办托运！搭14:15直达车14:51抵达桃园T1柜台，留足2小时50分钟托运安检最稳妥。","pay":{"easycard":1,"card":1,"cash":1},"gmap":"桃園機場捷運+A1台北車站","id":"d7-5"}]}]};</script>
 <script>
 // ╔══════════════════════════════════════════════════════════════╗
 // ║  STATE, STORAGE & DATA.JSON LOADER                           ║
@@ -640,43 +641,50 @@ function matchWeather(loc) {
   return w === 'both' || w === weatherMode;
 }
 
-const map = L.map('map', { center: [23.8, 120.9], zoom: 7, zoomControl: false, attributionControl: true });
-L.control.zoom({ position: 'topright' }).addTo(map);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 19,
-  attribution: '&copy; OpenStreetMap contributors'
-}).addTo(map);
+let map = null;
+let locMarker = null, locCircle = null;
 
-/* ── Geolocation ── */
-const LocateControl = L.Control.extend({
-  options: { position: 'bottomright' },
-  onAdd() {
-    const btn = L.DomUtil.create('button', 'locate-btn');
-    btn.innerHTML = '📍';
-    btn.title = '我的位置';
-    L.DomEvent.disableClickPropagation(btn);
-    btn.addEventListener('click', () => {
-      btn.classList.add('active');
-      map.locate({ setView: true, maxZoom: 15 });
-    });
-    this._btn = btn;
-    return btn;
-  }
-});
-new LocateControl().addTo(map);
-let locMarker, locCircle;
-map.on('locationfound', e => {
-  const r = e.accuracy / 2;
-  if (locMarker) { locMarker.setLatLng(e.latlng); locCircle.setLatLng(e.latlng).setRadius(r); }
-  else {
-    locMarker = L.marker(e.latlng, {
-      icon: L.divIcon({ className:'', html:'<div style="width:14px;height:14px;border-radius:50%;background:#007aff;border:2.5px solid #fff;box-shadow:0 0 6px rgba(0,122,255,.5)"></div><div class="loc-pulse" style="position:absolute;top:0;left:0"></div>', iconSize:[14,14], iconAnchor:[7,7] }),
-      zIndexOffset: 2000
-    }).addTo(map);
-    locCircle = L.circle(e.latlng, { radius: r, color: '#007aff', fillColor: '#007aff', fillOpacity: .08, weight: 1 }).addTo(map);
-  }
-});
-map.on('locationerror', () => {});
+function ensureMap() {
+  if (map) return true;
+  if (typeof window.L === 'undefined') return false;
+  map = L.map('map', { center: [23.8, 120.9], zoom: 7, zoomControl: false, attributionControl: true });
+  L.control.zoom({ position: 'topright' }).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  /* ── Geolocation ── */
+  const LocateControl = L.Control.extend({
+    options: { position: 'bottomright' },
+    onAdd() {
+      const btn = L.DomUtil.create('button', 'locate-btn');
+      btn.innerHTML = '📍';
+      btn.title = '我的位置';
+      L.DomEvent.disableClickPropagation(btn);
+      btn.addEventListener('click', () => {
+        btn.classList.add('active');
+        map.locate({ setView: true, maxZoom: 15 });
+      });
+      this._btn = btn;
+      return btn;
+    }
+  });
+  new LocateControl().addTo(map);
+  map.on('locationfound', e => {
+    const r = e.accuracy / 2;
+    if (locMarker) { locMarker.setLatLng(e.latlng); locCircle.setLatLng(e.latlng).setRadius(r); }
+    else {
+      locMarker = L.marker(e.latlng, {
+        icon: L.divIcon({ className:'', html:'<div style="width:14px;height:14px;border-radius:50%;background:#007aff;border:2.5px solid #fff;box-shadow:0 0 6px rgba(0,122,255,.5)"></div><div class="loc-pulse" style="position:absolute;top:0;left:0"></div>', iconSize:[14,14], iconAnchor:[7,7] }),
+        zIndexOffset: 2000
+      }).addTo(map);
+      locCircle = L.circle(e.latlng, { radius: r, color: '#007aff', fillColor: '#007aff', fillOpacity: .08, weight: 1 }).addTo(map);
+    }
+  });
+  map.on('locationerror', () => {});
+  return true;
+}
 
 function icon(color, emoji) {
   return L.divIcon({
@@ -691,6 +699,7 @@ const emojis = { food:'🍽️', spot:'📍', hotel:'🏨', transport:'🚃', dr
 const typeColor = { food:'#ff3b30', spot:'#007aff', hotel:'#ff9500', transport:'#8e8e93', drink:'#af52de' };
 
 function clearMap() {
+  if (!map) return;
   markers.forEach(m => map.removeLayer(m));
   polylines.forEach(p => map.removeLayer(p));
   hotelMarkers.forEach(h => map.removeLayer(h));
@@ -698,6 +707,7 @@ function clearMap() {
 }
 
 function showDay(idx) {
+  if (!ensureMap()) return;
   clearMap();
   if (!APP_DATA) return;
   const hotels = APP_DATA.hotels || [];
@@ -928,13 +938,17 @@ function updateMapHeader() {
 }
 
 function openMap() {
+  if (!ensureMap()) {
+    showToast('地图组件离线未加载，直接点卡片「📍 导航」同样可用');
+    return;
+  }
   isMapOpen = true;
   updateMapHeader();
   mapOverlayEl.classList.add('open');
   mapFabEl.classList.add('hidden');
   document.body.style.overflow = 'hidden';
   setTimeout(() => {
-    map.invalidateSize();
+    if (map) map.invalidateSize();
     showDay(cur);
   }, 60);
 }
@@ -1338,17 +1352,36 @@ function openASById(id) {
 function closeAS() { asOverlay.classList.remove('show'); }
 
 // ╔══════════════════════════════════════════════════════════════╗
-// ║  BOOTSTRAP                                                   ║
+// ║  BOOTSTRAP (ONLINE + SERVICE WORKER + LOCAL OFFLINE FALLBACK)║
 // ╚══════════════════════════════════════════════════════════════╝
+
+const STORAGE_BASE_CACHE_KEY = 'taiwan_trip_base_cache_v1';
 
 async function initApp() {
   loadDoneMap();
+
+  // 1. 优先尝试在线拉取最新 data.json（带 3.5 秒超时，弱网不卡白屏）
   try {
-    const res = await fetch('./data.json', { cache: 'no-cache' });
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 3500) : null;
+    const res = await fetch('./data.json', { cache: 'no-cache', signal: controller ? controller.signal : undefined });
+    if (timer) clearTimeout(timer);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     BASE_DATA = await res.json();
+    try { localStorage.setItem(STORAGE_BASE_CACHE_KEY, JSON.stringify(BASE_DATA)); } catch (e) {}
   } catch (err) {
-    contentEl.innerHTML = `<div class="loading-box">⚠️ 无法加载 <code>data.json</code>（${esc(err.message)}）。<br>请通过网页地址（GitHub Pages 或本地 HTTP 服务）打开本页面。</div>`;
+    // 2. 弱网 / 断网 / 本地文件直接打开时：自动回退到本机缓存或内置快照，永不报错！
+    try {
+      const cachedBase = localStorage.getItem(STORAGE_BASE_CACHE_KEY);
+      if (cachedBase) BASE_DATA = JSON.parse(cachedBase);
+    } catch (e) {}
+    if (!BASE_DATA && window.__EMBEDDED_DATA__) {
+      BASE_DATA = deepClone(window.__EMBEDDED_DATA__);
+    }
+  }
+
+  if (!BASE_DATA) {
+    contentEl.innerHTML = `<div class="loading-box">⚠️ 行程数据初始化失败，请下拉刷新重试。</div>`;
     return;
   }
 
@@ -1371,6 +1404,11 @@ async function initApp() {
   rebuildIndex();
   renderTabs();
   go(0);
+
+  // 注册离线缓存 Service Worker（首次打开一次后，断网/飞行模式也能直接打开网页）
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
 }
 
 initApp();
