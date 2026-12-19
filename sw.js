@@ -1,4 +1,4 @@
-const CACHE_NAME = 'taiwan-solo-trip-v2';
+const CACHE_NAME = 'taiwan-solo-trip-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
